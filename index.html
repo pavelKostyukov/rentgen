@@ -83,7 +83,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .res-more{margin-top:10px}
 .cta{margin-top:14px;padding:11px 13px;background:rgba(124,108,252,.08);border:1px solid rgba(124,108,252,.25);border-radius:8px;font-size:12.5px;line-height:1.55}
 .cta a{font-weight:700;text-decoration:none;white-space:nowrap}
+.link-btn{background:none;border:none;padding:0;color:var(--accent2);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.link-btn:hover{color:var(--text)}
+.demo-banner{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);color:var(--yellow);border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
 .mini-error b{font-size:13px}
+.mini-error .link-btn{margin-top:8px;font-size:12.5px}
 .mini-error p{font-size:12.5px;color:var(--muted);margin-top:4px}
 
 /* LAYOUT */
@@ -206,7 +210,7 @@ button,a{-webkit-tap-highlight-color:transparent}
     <input class="audit-input" id="domainInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.ru — адрес вашего сайта" aria-label="Адрес сайта для проверки">
     <button class="audit-run" id="auditBtn" type="submit">🔍 Проверить сайт</button>
   </form>
-  <p class="audit-note">Бесплатно и без регистрации. Главную страницу проверяет Google PageSpeed Insights, это занимает до минуты.</p>
+  <p class="audit-note">Бесплатно и без регистрации. Главную страницу проверяет Google PageSpeed Insights, это занимает до минуты. <button type="button" class="link-btn js-demo">Посмотреть пример отчёта</button></p>
   <div class="mini-result" id="miniResult" aria-live="polite"></div>
 </section>
 
@@ -1044,9 +1048,66 @@ function renderError(err, t){
       text = 'Google вернул ошибку' + (code ? ' <code>' + esc(code) + '</code>' : (err.status ? ' ' + esc(err.status) : '')) + '. Попробуйте ещё раз.'
     }
   }
-  return '<div class="mini-error"><b>⚠️ Проверка не удалась</b><p>' + text + '</p></div>' +
+  return '<div class="mini-error"><b>⚠️ Проверка не удалась</b><p>' + text + '</p>' +
+    '<button type="button" class="link-btn js-demo">Показать пример отчёта</button></div>' +
     '<div class="cta">Могу проверить сайт вручную: <a href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">' + esc(CONFIG.ORDER_LABEL) + ' →</a></div>'
 }
+
+// ===== Пример отчёта =====
+// Показывает, как выглядит результат, на тестовом сайте example.com (домен зарезервирован для примеров).
+// Это не проверка сайта посетителя: над отчётом всегда стоит пометка «пример».
+const SAMPLE = {
+  loadingExperience: { origin_fallback: true, metrics: {
+    LARGEST_CONTENTFUL_PAINT_MS: { percentile: 3200, category: 'AVERAGE' },
+    INTERACTION_TO_NEXT_PAINT: { percentile: 190, category: 'FAST' },
+    CUMULATIVE_LAYOUT_SHIFT_SCORE: { percentile: 4, category: 'FAST' }
+  } },
+  lighthouseResult: {
+    finalDisplayedUrl: 'https://example.com/',
+    categories: {
+      performance: { score: 0.54, auditRefs: [
+        { id: 'first-contentful-paint', weight: 10, group: 'metrics' },
+        { id: 'largest-contentful-paint', weight: 25, group: 'metrics' },
+        { id: 'total-blocking-time', weight: 30, group: 'metrics' },
+        { id: 'cumulative-layout-shift', weight: 25, group: 'metrics' },
+        { id: 'render-blocking-insight', weight: 0, group: 'insights' },
+        { id: 'image-delivery-insight', weight: 0, group: 'insights' },
+        { id: 'unused-javascript', weight: 0, group: 'diagnostics' }
+      ] },
+      seo: { score: 0.83, auditRefs: [
+        { id: 'document-title', weight: 1 }, { id: 'meta-description', weight: 1 },
+        { id: 'link-text', weight: 1 }, { id: 'is-crawlable', weight: 4 }
+      ] },
+      accessibility: { score: 0.88, auditRefs: [{ id: 'color-contrast', weight: 7 }] },
+      'best-practices': { score: 0.96, auditRefs: [{ id: 'errors-in-console', weight: 1 }] }
+    },
+    audits: {
+      'first-contentful-paint': { score: 0.45, scoreDisplayMode: 'numeric', displayValue: '2,9 с' },
+      'largest-contentful-paint': { score: 0.22, scoreDisplayMode: 'numeric', displayValue: '5,1 с' },
+      'total-blocking-time': { score: 0.7, scoreDisplayMode: 'numeric', displayValue: '380 мс' },
+      'cumulative-layout-shift': { score: 0.98, scoreDisplayMode: 'numeric', displayValue: '0,04' },
+      'render-blocking-insight': { title: 'Запросы, которые блокируют отрисовку', score: 0, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 900 мс' },
+      'image-delivery-insight': { title: 'Изображения можно сжать и уменьшить', score: 0.5, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 640 КиБ' },
+      'unused-javascript': { title: 'Неиспользуемый код JavaScript', score: 0, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 210 КиБ' },
+      'document-title': { title: 'У страницы есть заголовок `<title>`', score: 1, scoreDisplayMode: 'binary' },
+      'meta-description': { title: 'Нет метаописания (meta description)', description: 'Метаописание часто показывается под заголовком в выдаче и влияет на то, кликнут ли по ссылке. [Подробнее](https://developer.chrome.com/docs/lighthouse/seo/meta-description/)', score: 0, scoreDisplayMode: 'binary' },
+      'link-text': { title: 'У ссылок неинформативный текст', description: 'Тексты вроде «Подробнее» или «Тут» не объясняют поисковику, куда ведёт ссылка. [Подробнее](https://developer.chrome.com/docs/lighthouse/seo/link-text/)', score: 0, scoreDisplayMode: 'binary', displayValue: '4 ссылки' },
+      'is-crawlable': { title: 'Страница открыта для индексации', score: 1, scoreDisplayMode: 'binary' },
+      'color-contrast': { title: 'Недостаточный контраст текста', score: 0, scoreDisplayMode: 'binary' },
+      'errors-in-console': { title: 'В консоли браузера есть ошибки', score: 0, scoreDisplayMode: 'binary' }
+    }
+  }
+}
+
+function showDemo(){
+  if (running) return
+  const out = $('#miniResult')
+  out.className = 'mini-result show'
+  out.innerHTML = '<div class="demo-banner">🧪 <b>Пример отчёта</b> для тестового сайта example.com. Так выглядит результат проверки; цифры не относятся к вашему сайту.</div>' +
+    renderReport(SAMPLE, { display: 'example.com', url: 'https://example.com/' })
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+document.addEventListener('click', e => { if (e.target.closest('.js-demo')) showDemo() })
 
 let running = false
 async function runCheck(e){
