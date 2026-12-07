@@ -60,6 +60,9 @@ button,input{font:inherit}
 .nav a{color:var(--text);text-decoration:none;font-size:14px}
 .nav a:hover{color:var(--ink)}
 .nav .btn{padding:8px 14px;font-size:14px;color:#fff}
+.nav a.nav-ai{color:#6d28d9;font-weight:600;background:#f5f0ff;border:1px solid #e4d8ff;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.nav a.nav-ai:hover{border-color:#7c3aed;color:#6d28d9}
+.nav-ai-short{display:none}
 
 /* hero */
 .hero{background:var(--tint);background-image:linear-gradient(rgba(43,76,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,76,255,.05) 1px,transparent 1px);background-size:32px 32px;padding:44px 0 48px;border-bottom:1px solid var(--line)}
@@ -197,10 +200,12 @@ button,input{font:inherit}
   .hero-grid,.two{grid-template-columns:1fr;gap:28px}
   .plans{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .nav a:not(.btn){display:none}
+  .nav a:not(.btn):not(.nav-ai){display:none}
   .top3{grid-template-columns:1fr}
 }
 @media (max-width:600px){
+  .nav-ai-long{display:none}.nav-ai-short{display:inline}
+  .nav{gap:6px}.brand{font-size:15px;white-space:nowrap;gap:7px}.brand svg{width:24px;height:24px}.nav a.nav-ai{padding:5px 10px;font-size:13px}.nav .btn{padding:8px 11px;font-size:13px}
   .wrap{padding:0 16px}
   .band{padding:36px 0}
   .hero{padding:28px 0 32px}
@@ -237,6 +242,7 @@ button,input{font:inherit}
     <nav class="nav" aria-label="Разделы">
       <a href="#what">Что проверяем</a>
       <a href="#prices">Цены</a>
+      <a class="nav-ai" href="#ai"><span class="nav-ai-long">Видимость в нейросетях</span><span class="nav-ai-short">Нейросети</span></a>
       <a href="#faq">Вопросы</a>
       <a class="btn btn-primary js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать</a>
     </nav>
