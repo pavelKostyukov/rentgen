@@ -145,7 +145,11 @@ button,input{font:inherit}
 
 /* pricing */
 .tint{background:var(--tint)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.plan.ai{border:2px solid #7c3aed;position:relative}
+.plan.ai .badge{background:#f1eaff;color:#6d28d9}
+.ai-line{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600;color:#6d28d9;text-decoration:none;background:#f5f0ff;border:1px solid #e4d8ff;border-radius:999px;padding:6px 14px}
+.ai-line:hover{border-color:#7c3aed}
 .plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
 .plan h3{font-size:19px;margin-bottom:2px}
 .plan .for{color:var(--muted);font-size:14px}
@@ -159,8 +163,8 @@ button,input{font:inherit}
 .plan.main h3,.plan.main .price{color:#fff}
 .plan.main .for,.plan.main .term{color:#c3cdff}
 .plan.main li::before{color:#a7f3c4}
-.badge{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
-.extras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.badge{align-self:flex-start;margin:-6px 0 8px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.extras{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
 .extra{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .extra h3{font-size:16px}
 .extra b{font:800 18px var(--h);color:var(--ink);white-space:nowrap}
@@ -191,7 +195,7 @@ button,input{font:inherit}
 
 @media (max-width:960px){
   .hero-grid,.two{grid-template-columns:1fr;gap:28px}
-  .plans{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.btn){display:none}
   .top3{grid-template-columns:1fr}
@@ -209,7 +213,7 @@ button,input{font:inherit}
   .scr-main{grid-template-columns:90px 1fr;gap:14px}
   .ring{width:90px;height:90px}
   .ring b{font-size:20px}
-  .groups,.extras,.faq,.points{grid-template-columns:1fr}
+  .groups,.extras,.faq,.points,.plans{grid-template-columns:1fr}
   .calc-form{grid-template-columns:1fr}
   .field label{min-height:0}
   .steps{grid-template-columns:1fr}
@@ -253,6 +257,7 @@ button,input{font:inherit}
           <button class="btn btn-primary" id="checkBtn" type="submit">Проверить бесплатно</button>
         </form>
         <p class="check-note">Проверяем главную страницу глазами Google и посетителя с телефона. <button type="button" class="link-btn js-demo">Пример отчёта</button></p>
+        <a class="ai-line" href="#ai">Советуют ли вас Алиса и ChatGPT? Проверим за 7 900 ₽ →</a>
       </div>
       <div class="screen" aria-label="Пример результата проверки">
         <div class="scr-top"><span>mysite.ru · телефон</span><span class="scr-tag">пример</span></div>
@@ -338,9 +343,17 @@ button,input{font:inherit}
         <ul><li>Чиним всё, что нашёл аудит</li><li>Ускоряем сайт</li><li>Настраиваем Метрику и цели</li><li>Отчёт «было / стало»</li></ul>
         <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить</a>
       </div>
+      <div class="plan ai" id="ai">
+        <span class="badge">Новое</span>
+        <h3>Видимость в нейросетях</h3>
+        <p class="for">Чтобы Алиса и ChatGPT советовали вас</p>
+        <div class="price">7 900 ₽</div>
+        <div class="term">3–5 дней</div>
+        <ul><li>10–15 вопросов ваших клиентов к ИИ</li><li>Кого нейросети советуют сейчас</li><li>Тексты и вопросы-ответы для сайта</li><li>Правки карточки на Яндекс Картах</li><li>Где собрать отзывы и упоминания</li></ul>
+        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Заказать</a>
+      </div>
     </div>
     <div class="extras">
-      <div class="extra"><h3>Видимость в нейросетях</h3><b>7 900 ₽</b><p>Кого Алиса и ChatGPT советуют вместо вас, и что сделать, чтобы советовали вас.</p><a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Узнать подробнее →</a></div>
       <div class="extra"><h3>Продвижение каждый месяц</h3><b>от 30 000 ₽/мес</b><p>Передаём проверенной SEO-команде, наш аудит идёт ей готовым заданием.</p><a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить →</a></div>
     </div>
     <ol class="steps">
