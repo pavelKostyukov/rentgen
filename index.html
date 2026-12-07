@@ -147,6 +147,36 @@ button,input{font:inherit}
 .snip-d{font-size:13px;color:#4d5156;background:var(--bad-soft);border-radius:4px;box-shadow:0 0 0 2px var(--bad-soft)}
 .snip-note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--bad);font-weight:600}
 
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.gi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column}
+.gi h3{font-size:15px;margin:10px 0 2px;font-family:var(--h)}
+.gi p{font-size:13px;color:var(--muted)}
+.mk{height:190px;border-radius:10px;background:#eef1f6;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph{width:96px;height:172px;background:#fff;border-radius:14px;border:3px solid #1f2937;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(11,18,32,.15)}
+.ph::before{content:'';position:absolute;top:3px;left:50%;width:28px;height:5px;margin-left:-14px;border-radius:4px;background:#1f2937;z-index:2}
+.sp{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:3px solid #e5e7eb;border-top-color:#9ca3af;border-radius:50%;animation:spin 1s linear infinite}
+.chip{position:absolute;font:700 12px var(--h);border-radius:999px;padding:3px 9px;color:#fff;background:var(--bad);box-shadow:0 4px 10px rgba(229,56,59,.35)}
+.ln{position:absolute;left:8px;height:5px;border-radius:3px;background:#cbd2e1}
+.hb{position:absolute;left:0;right:0;top:0;height:20px;background:#111827}
+.btn-m{position:absolute;left:8px;right:8px;height:18px;border-radius:5px;background:#2b4cff;color:#fff;font:600 8px/18px Inter,sans-serif;text-align:center}
+.ghost{position:absolute;left:8px;right:8px;height:18px;border-radius:5px;border:1.5px dashed var(--bad)}
+.ad{position:absolute;left:8px;right:8px;height:30px;border-radius:5px;background:#fde68a;font:600 8px/30px Inter,sans-serif;color:#92400e;text-align:center}
+.tap{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(229,56,59,.25);border:2px solid var(--bad)}
+.bar{width:88%;background:#fff;border-radius:10px;box-shadow:0 8px 20px rgba(11,18,32,.12);overflow:hidden;font-size:11px}
+.bar-top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f1f3f4}
+.bar-url{flex:1;background:#fff;border-radius:999px;padding:4px 8px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-url b{color:var(--bad);font-weight:600}
+.bar-warn{padding:12px 10px;color:#3c4043;line-height:1.35}
+.bar-warn b{display:block;color:var(--bad);margin-bottom:3px}
+.tiny{position:absolute;left:6px;right:6px;top:22px;display:grid;grid-template-columns:1fr 2fr 1fr;gap:3px}
+.tiny i{display:block;height:3px;border-radius:2px;background:#cbd2e1;margin-bottom:3px}
+.sn{width:90%;background:#fff;border-radius:10px;padding:10px;box-shadow:0 8px 20px rgba(11,18,32,.12);font-family:Arial,sans-serif}
+.sn small{color:#2e7d32;font-size:10px}
+.sn b{display:block;color:#1a0dab;font-weight:400;font-size:13px;margin:2px 0}
+.sn span{display:block;font-size:10px;color:#4d5156;background:var(--bad-soft);border-radius:3px;line-height:1.35}
+.gal-note{margin-top:12px;font-size:12px;color:var(--muted)}
+
 /* what + calc */
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -223,6 +253,8 @@ button,input{font:inherit}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.btn):not(.nav-ai){display:none}
   .top3{grid-template-columns:1fr}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .gi{flex:0 0 220px;scroll-snap-align:start}
   .evs.two-ev{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -342,6 +374,21 @@ button,input{font:inherit}
         <div class="calc-row">+20% заявок<b id="c20">—</b></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="cases" style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="h2">Так выглядят проблемы, которые находит проверка</h2>
+    <p class="sub">Пять самых частых. Каждая тихо съедает заявки, и владелец сайта обычно о ней не знает.</p>
+    <div class="gal">
+      <div class="gi"><div class="mk"><div class="ph"><div class="sp"></div></div><span class="chip" style="top:14px;right:14px">5,1 с</span></div><h3>Белый экран</h3><p>Человек ждёт пять секунд и уходит к конкуренту.</p></div>
+      <div class="gi"><div class="mk"><div class="ph"><div class="hb"></div><div class="ln" style="top:28px;width:60px;background:#111827"></div><div class="ln" style="top:38px;width:70px"></div><div class="ghost" style="top:52px"></div><div class="ad" style="top:52px">Реклама</div><div class="btn-m" style="top:88px">Записаться</div><div class="tap" style="top:52px;left:40px"></div></div><span class="chip" style="bottom:12px;left:12px">промах</span></div><h3>Прыгающая кнопка</h3><p>Хотел нажать «Записаться», а попал в баннер.</p></div>
+      <div class="gi"><div class="mk"><div class="bar"><div class="bar-top"><span style="color:var(--bad)">⚠</span><span class="bar-url"><b>Не защищено</b> · clinic-site.ru</span></div><div class="bar-warn"><b>Подключение не защищено</b>Злоумышленники могут похитить ваши данные.</div></div></div><h3>«Не защищено»</h3><p>Браузер пугает, и человек не оставляет телефон.</p></div>
+      <div class="gi"><div class="mk"><div class="ph"><div class="hb" style="height:16px"></div><div class="tiny"><div><i></i><i></i><i></i><i></i></div><div><i style="height:20px;background:#dbe3f4"></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div><span class="chip" style="top:14px;right:14px">мелко</span></div><h3>Не для телефона</h3><p>Текст крошечный, страницу приходится увеличивать пальцами.</p></div>
+      <div class="gi"><div class="mk"><div class="sn"><small>clinic-site.ru</small><b>Главная</b><span>Главная Услуги Цены Врачи Контакты Корзина Войти +7 (000) 000-00-00 Акции…</span></div></div><h3>Мусор в поиске</h3><p>Под ссылкой текст из меню, и кликают на других.</p></div>
+    </div>
+    <p class="gal-note">Иллюстрации типичных случаев, а не конкретные сайты. Ваша проверка покажет, что из этого есть у вас, на настоящих кадрах Google.</p>
   </div>
 </section>
 
