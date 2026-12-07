@@ -3,853 +3,493 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Рентген сайта — SEO-аудит сайта и бесплатная экспресс-проверка</title>
-<meta name="description" content="Аудит сайта для Яндекса и Google: SEO, скорость, техническая часть, мобильная версия. Бесплатная экспресс-проверка главной страницы за минуту и полный отчёт с планом исправлений.">
+<title>Рентген сайта — узнайте, сколько заявок теряет ваш сайт</title>
+<meta name="description" content="Бесплатная проверка сайта за минуту: 14 причин, по которым клиенты уходят к конкурентам. Полный аудит с планом исправлений за 8 900 ₽ и исправление под ключ.">
 <link rel="canonical" href="https://pavelkostyukov.github.io/rentgen/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Рентген сайта — аудит сайта для Яндекса и Google">
-<meta property="og:description" content="Бесплатная экспресс-проверка главной страницы и полный аудит с планом исправлений.">
+<meta property="og:title" content="Рентген сайта — сколько заявок теряет ваш сайт">
+<meta property="og:description" content="Проверьте сайт бесплатно за минуту и узнайте, что исправить первым.">
 <meta property="og:url" content="https://pavelkostyukov.github.io/rentgen/">
-<meta name="theme-color" content="#0d0d12">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0d0d12;--s1:#141419;--s2:#1a1a22;--s3:#22222d;
-  --border:#2a2a38;--text:#e4e4f0;--muted:#8b8ba3;
-  --accent:#6152e8;--accent2:#a78bfa;
-  --green:#34d399;--yellow:#fbbf24;--red:#f87171;--blue:#60a5fa;
+  --bg:#ffffff;--soft:#f6f7f9;--line:#e5e7eb;--ink:#111827;--text:#374151;--muted:#6b7280;
+  --accent:#1d4ed8;--accent-h:#1e40af;--accent-soft:#eff4ff;
+  --ok:#16a34a;--ok-soft:#ecfdf3;--warn:#d97706;--warn-soft:#fffbeb;--bad:#dc2626;--bad-soft:#fef2f2;
+  --r:14px;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Inter',sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
-a{color:var(--accent2)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--s3);border-radius:4px;padding:0 4px}
-button{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{color:var(--ink);line-height:1.2;letter-spacing:-.02em}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.sec-soft{background:var(--soft)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.h2{font-size:34px;font-weight:800;margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.sec-head{margin-bottom:36px}
 
-/* HEADER */
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--border);background:var(--s1)}
-.hdr-left{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;background:linear-gradient(135deg,#7c6cfc,#a78bfa);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.brand{font-size:16px;font-weight:700;line-height:1.3}
-.hdr p{font-size:11px;color:var(--muted)}
-.contact-btn{background:var(--s2);color:var(--accent2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.contact-btn:hover{border-color:var(--accent2)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-h)}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.link-btn{background:none;border:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
 
-/* HERO */
-.hero{background:linear-gradient(135deg,rgba(124,108,252,.08),rgba(52,211,153,.04));border-bottom:1px solid var(--border);padding:28px 28px 24px}
-.hero h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px;line-height:1.25}
-.hero h1 span{background:linear-gradient(90deg,#8b7dfd,#b9a2fb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-lead{font-size:14px;color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:16px}
-.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;list-style:none}
-.hbadge{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
-.hbadge b{color:var(--text)}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
+.brand svg{flex-shrink:0}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:var(--text);text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--ink)}
+.nav .btn{padding:10px 16px;font-size:15px;color:#fff}
 
-/* CHECK */
-.audit-bar{display:flex;gap:8px;align-items:center;max-width:580px;margin-top:20px}
-.audit-input{flex:1;min-width:0;background:var(--s1);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:16px;outline:none;transition:border .2s}
-.audit-input::placeholder{color:var(--muted)}
-.audit-input:focus{border-color:var(--accent2)}
-.audit-run{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity .15s}
-.audit-run:hover{opacity:.9}
-.audit-run:disabled{opacity:.55;cursor:wait}
-.audit-note{font-size:12px;color:var(--muted);margin-top:8px;max-width:580px}
-.mini-result{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:16px;max-width:760px;display:none}
-.mini-result.show{display:block}
-.mini-loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
-.spinner{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent2);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+/* hero */
+.hero{padding:80px 0 64px}
+.hero h1{font-size:52px;font-weight:800;max-width:780px;margin-bottom:18px}
+.hero .lead{font-size:20px;margin-bottom:32px}
+.check{display:flex;gap:10px;max-width:640px}
+.check input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;color:var(--ink);background:#fff;outline:none}
+.check input:focus{border-color:var(--accent)}
+.check-note{font-size:14px;color:var(--muted);margin-top:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-size:15px;color:var(--text);list-style:none}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+/* result */
+.result{display:none;margin-top:32px;max-width:860px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 10px 30px rgba(17,24,39,.06);overflow:hidden}
+.result.show{display:block}
+.result{scroll-margin-top:80px}
+.res-in{padding:28px}
+.loading{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.spinner{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.res-title{font-size:15px;font-weight:700;margin-bottom:4px}
-.res-sub{font-size:12px;color:var(--muted);margin-bottom:12px;word-break:break-all}
-.mini-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.ms-card{background:var(--s2);border-radius:10px;padding:12px 6px;text-align:center}
-.ms-val{font-size:24px;font-weight:800;line-height:1.2}
-.ms-lbl{font-size:11px;color:var(--muted);line-height:1.3;margin-top:2px}
-.metrics{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-bottom:8px}
-.mt{display:flex;align-items:center;gap:6px}
-.mt-dot,.li-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.mt-hint{color:var(--muted)}
-.field{font-size:12px;color:var(--muted);margin-bottom:6px}
-.res-h{font-size:13px;font-weight:700;margin:16px 0 8px}
-.res-list{list-style:none;display:flex;flex-direction:column;gap:6px}
-.res-list li{display:flex;gap:10px;align-items:flex-start;background:var(--s2);border-radius:8px;padding:9px 12px}
-.res-list .li-dot{margin-top:6px}
-.li-t{font-size:12.5px;font-weight:600}
-.li-v{font-weight:400;color:var(--muted)}
-.li-d{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
-.res-ok,.res-more{font-size:12.5px;color:var(--muted)}
-.res-more{margin-top:10px}
-.cta{margin-top:14px;padding:11px 13px;background:rgba(124,108,252,.08);border:1px solid rgba(124,108,252,.25);border-radius:8px;font-size:12.5px;line-height:1.55}
-.cta a{font-weight:700;text-decoration:none;white-space:nowrap}
-.link-btn{background:none;border:none;padding:0;color:var(--accent2);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.link-btn:hover{color:var(--text)}
-.demo-banner{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);color:var(--yellow);border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
-.mini-error b{font-size:13px}
-.mini-error .link-btn{margin-top:8px;font-size:12.5px}
-.mini-error p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.demo-banner{background:var(--warn-soft);color:#92400e;padding:12px 28px;font-size:14px;border-bottom:1px solid #fde68a}
+.res-site{font-size:14px;color:var(--muted);margin-bottom:6px;word-break:break-all}
+.res-verdict{font-size:26px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.25}
+.res-verdict-sub{color:var(--text);margin-bottom:20px}
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.count{border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.count.bad{background:var(--bad-soft);color:var(--bad)}
+.count.warn{background:var(--warn-soft);color:var(--warn)}
+.count.ok{background:var(--ok-soft);color:var(--ok)}
+.res-h{font-size:18px;font-weight:700;margin:8px 0 12px}
+.top3{display:grid;gap:10px;margin-bottom:28px;list-style:none}
+.top3 li{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:12px 16px}
+.top3 li.warn{border-color:var(--warn);background:var(--warn-soft)}
+.top3 b{color:var(--ink);display:block}
+.top3 span{font-size:15px}
+.points{list-style:none;border-top:1px solid var(--line)}
+.points li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.p-t{color:var(--ink);font-weight:600}
+.p-d{font-size:14px;color:var(--muted)}
+.p-v{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.res-cta{margin-top:24px;padding:20px;border-radius:12px;background:var(--accent-soft);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.res-cta p{max-width:520px;color:var(--ink)}
+.err b{color:var(--ink);font-size:18px}
+.err p{margin:6px 0 12px}
 
-/* LAYOUT */
-.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 200px)}
+/* pain */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:15px}
+.num{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px}
 
-/* SIDEBAR */
-.sidebar{border-right:1px solid var(--border);padding:14px 10px;background:var(--s1);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.sb-label{font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;padding:8px 10px 6px}
-.sb-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;border-radius:8px;cursor:pointer;border:1px solid transparent;background:none;color:inherit;text-align:left;transition:background .15s}
-.sb-item:hover{background:var(--s2)}
-.sb-item.active{background:var(--s3);border-color:var(--border)}
-.sb-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.sb-name{font-size:12px;font-weight:500;color:var(--muted);flex:1;line-height:1.3}
-.sb-item.active .sb-name{color:var(--text)}
-.sb-price{font-size:11px;color:var(--muted);white-space:nowrap}
-.sb-item.active .sb-price{color:var(--accent2)}
+/* 14 */
+.list14{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;list-style:none;counter-reset:p}
+.list14 li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list14 li::before{content:counter(p);font-weight:700;color:var(--muted);font-size:15px}
+.list14 b{color:var(--ink);display:block;font-weight:600}
+.list14 span{font-size:15px;color:var(--muted)}
 
-/* CONTENT */
-.content{padding:28px;min-width:0}
-.svc{display:none}
-.svc.active{display:block}
-.svc-hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;margin-bottom:24px}
-.svc-icon-big{font-size:36px;margin-bottom:10px}
-.svc-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
-.svc-tagline{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;max-width:520px}
-.tags-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.tag{font-size:11px;padding:3px 9px;border-radius:12px;font-weight:600}
-.tag.impact-high{background:rgba(248,113,113,.12);color:var(--red)}
-.tag.impact-med{background:rgba(251,191,36,.12);color:var(--yellow)}
-.tag.time{background:rgba(139,139,163,.12);color:var(--muted)}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.calc>*,.sample>*{min-width:0}
+.calc-form{display:grid;gap:18px}
+.field label{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:17px;color:var(--ink);background:#fff;outline:none}
+.field input:focus{border-color:var(--accent)}
+.calc-out{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.calc-now{color:var(--muted);margin-bottom:4px}
+.calc-big{font-size:34px;font-weight:800;color:var(--ink);line-height:1.15}
+.calc-rows{margin:22px 0 14px;display:grid;gap:10px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:var(--ok-soft)}
+.calc-row b{color:var(--ok);white-space:nowrap}
+.calc-note{font-size:13px;color:var(--muted)}
 
-/* PRICE BLOCK */
-.price-block{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:220px;text-align:center}
-.price-label{font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px}
-.price-val{font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:2px}
-.price-note{font-size:11px;color:var(--muted);margin-bottom:14px}
-.buy-btn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:8px;transition:opacity .15s}
-.buy-btn:hover{opacity:.9}
-.setup-btn{width:100%;background:var(--s3);color:var(--accent2);border:1px solid var(--border);border-radius:9px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s}
-.setup-btn:hover{border-color:var(--accent2);color:var(--text)}
-.setup-price{font-size:11px;color:var(--muted);margin-top:6px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.plan.main{border:2px solid var(--accent);box-shadow:0 14px 40px rgba(29,78,216,.12)}
+.badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px}
+.plan h3{font-size:22px;margin-bottom:6px}
+.plan .for{color:var(--muted);font-size:15px;min-height:48px}
+.price{font-size:36px;font-weight:800;color:var(--ink);margin:18px 0 2px;letter-spacing:-.02em}
+.term{color:var(--muted);font-size:14px;margin-bottom:18px}
+.plan ul{list-style:none;display:grid;gap:10px;margin-bottom:24px;flex:1}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+.plan li::before{content:'✓';color:var(--ok);font-weight:700}
+.plan .btn{width:100%}
+.plans-note{margin-top:20px;font-size:14px;color:var(--muted)}
 
-/* WHAT/WHY/HOW */
-.sections{display:grid;gap:14px}
-.sec{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px}
-.sec h3{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.sec-icon{font-size:16px}
-.sec p{font-size:13px;color:var(--muted);line-height:1.65}
-.checks-list{display:flex;flex-direction:column;gap:8px;margin-top:4px;list-style:none}
-.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--s2);border-radius:8px}
-.ci{font-size:14px;flex-shrink:0;margin-top:1px}
-.cb{flex:1}
-.cn{font-size:12px;font-weight:600;margin-bottom:1px}
-.cd{font-size:11.5px;color:var(--muted);line-height:1.5}
-.effect{padding:10px 12px;background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.14);border-radius:8px;font-size:12px;color:var(--green);line-height:1.5}
-.effect b{display:block;margin-bottom:3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+/* sample */
+.sample{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+.sample ul{list-style:none;display:grid;gap:12px;margin:20px 0 24px}
+.sample li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.sample li::before{content:'✓';color:var(--ok);font-weight:700}
+.paper{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(17,24,39,.08);padding:24px;font-size:14px;position:relative}
+.paper-tag{position:absolute;top:14px;right:14px;background:var(--warn-soft);color:#92400e;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.paper h4{color:var(--ink);font-size:17px;margin-bottom:4px}
+.paper .p-sub{color:var(--muted);margin-bottom:14px;font-size:13px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.lvl{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lvl.e{background:var(--ok-soft);color:var(--ok)}.lvl.m{background:var(--warn-soft);color:var(--warn)}
 
-/* FOOTER */
-.ftr{border-top:1px solid var(--border);padding:18px 28px;font-size:12px;color:var(--muted);background:var(--s1)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
+.steps li{border-top:3px solid var(--accent);padding-top:16px}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.steps span{font-size:15px}
+.steps em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:8px}
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
-.modal-overlay.show{display:flex}
-.modal{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:420px;width:90%;text-align:center}
-.modal h2{font-size:18px;font-weight:800;margin-bottom:8px}
-.modal p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
-.modal-contact{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.mc-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:none;transition:opacity .15s}
-.mc-btn:hover{opacity:.9}
-.mc-primary{background:#1a73a8;color:#fff}
-.mc-mail{background:var(--s2);color:var(--text);border:1px solid var(--border)}
-.modal-close{font-size:12px;color:var(--muted);cursor:pointer;background:none;border:none;padding:6px 10px}
-.modal-close:hover{color:var(--text)}
-.modal-svc{font-size:12px;color:var(--accent2);margin-bottom:16px}
+/* extras */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.extra{display:flex;flex-direction:column}
+.extra .price{font-size:26px;margin:14px 0 14px}
+.extra p{flex:1;margin-bottom:18px}
+.extra .btn{align-self:flex-start}
 
-/* ADAPTIVE */
-@media (max-width:860px){
-  .layout{grid-template-columns:1fr;min-height:0}
-  .sidebar{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--border);padding:10px 12px;gap:6px;scrollbar-width:thin}
-  .sb-label{display:none}
-  .sb-item{flex:0 0 auto;width:auto;border-color:var(--border)}
-  .sb-price{display:none}
-  .content{padding:20px 16px}
-  .svc-hero{grid-template-columns:1fr}
-  .price-block{min-width:0}
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--muted);font-weight:400;font-size:24px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin-top:10px}
+
+/* final */
+.final{background:var(--ink);color:#d1d5db;text-align:center}
+.final h2{color:#fff;font-size:36px;margin-bottom:12px}
+.final p{max-width:560px;margin:0 auto 28px;font-size:18px}
+.final .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final .btn-ghost{background:transparent;color:#fff;border-color:#4b5563}
+.final .btn-ghost:hover{border-color:#fff}
+.ftr{background:var(--ink);color:#9ca3af;font-size:14px;border-top:1px solid #1f2937;padding:24px 0}
+.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ftr a{color:#d1d5db}
+
+@media (max-width:900px){
+  .grid4,.steps{grid-template-columns:repeat(2,1fr)}
+  .plans,.calc,.sample,.grid2{grid-template-columns:1fr}
+  .list14{grid-template-columns:1fr}
+  .plan .for{min-height:0}
+  .nav a:not(.btn){display:none}
 }
 @media (max-width:560px){
-  .hdr{padding:12px 16px}
-  .contact-label{display:none}
-  .hero{padding:22px 16px}
-  .hero h1{font-size:22px}
-  .audit-bar{flex-direction:column;align-items:stretch}
-  .mini-result{padding:14px}
-  .mini-scores{grid-template-columns:repeat(2,1fr)}
-  .ftr{padding:16px}
+  section{padding:52px 0}
+  .wrap{padding:0 18px}
+  .hero{padding:48px 0 44px}
+  .hero h1{font-size:34px}
+  .hero .lead{font-size:17px}
+  .h2{font-size:27px}
+  .check{flex-direction:column}
+  .grid4,.steps{grid-template-columns:1fr}
+  .res-in{padding:20px}
+  .demo-banner{padding:12px 20px}
+  .res-verdict{font-size:22px}
+  .points li{grid-template-columns:20px 1fr}
+  .p-v{grid-column:2}
+  .calc-big{font-size:28px}
+  .final h2{font-size:28px}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
 }
 </style>
 </head>
 <body>
 
 <header class="hdr">
-  <div class="hdr-left">
-    <div class="logo" aria-hidden="true">🔍</div>
-    <div><div class="brand">Рентген сайта</div><p>Аудит и продвижение сайтов</p></div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Рентген сайта — наверх">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      Рентген сайта
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#what">Что проверяем</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn btn-primary js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать</a>
+    </nav>
   </div>
-  <a class="contact-btn js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener" aria-label="Написать в Telegram">💬 <span class="contact-label js-order-label">Написать в Telegram</span></a>
 </header>
 
-<main>
+<main id="top">
+
 <section class="hero">
-  <h1>Ваш сайт должен <span>приносить доход</span></h1>
-  <p class="hero-lead">Аудит покажет всё, что мешает сайту занимать топ в Яндексе и Google. Вы получите план действий: не просто список ошибок, а понятные шаги по порядку.</p>
-  <ul class="hero-badges">
-    <li class="hbadge">⚡ <b>Отчёт от 1 дня</b></li>
-    <li class="hbadge">📋 <b>Детальный отчёт</b></li>
-    <li class="hbadge">🎯 <b>Конкретные рекомендации</b></li>
-    <li class="hbadge">💬 <b>Консультация в подарок</b></li>
-  </ul>
-  <form class="audit-bar" id="auditForm" novalidate>
-    <input class="audit-input" id="domainInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.ru — адрес вашего сайта" aria-label="Адрес сайта для проверки">
-    <button class="audit-run" id="auditBtn" type="submit">🔍 Проверить сайт</button>
-  </form>
-  <p class="audit-note">Бесплатно и без регистрации. Главную страницу проверяет Google PageSpeed Insights, это занимает до минуты. <button type="button" class="link-btn js-demo">Посмотреть пример отчёта</button></p>
-  <div class="mini-result" id="miniResult" aria-live="polite"></div>
+  <div class="wrap">
+    <h1>Сколько заявок теряет ваш сайт?</h1>
+    <p class="lead">Проверьте бесплатно за минуту. Покажем, из-за чего клиенты уходят к конкурентам, и скажем, что исправить в первую очередь.</p>
+    <form class="check" id="checkForm" novalidate>
+      <input id="siteInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Адрес сайта, например mysite.ru" aria-label="Адрес вашего сайта">
+      <button class="btn btn-primary" id="checkBtn" type="submit">Проверить бесплатно</button>
+    </form>
+    <p class="check-note">Без регистрации. Проверяем главную страницу так, как её видят Google и посетители с телефона. <button type="button" class="link-btn js-demo">Посмотреть пример</button></p>
+    <div class="result" id="result" aria-live="polite"></div>
+    <ul class="trust">
+      <li>Результат за 60 секунд</li>
+      <li>Простым языком, без терминов</li>
+      <li>Не обещаем топ, показываем факты</li>
+    </ul>
+  </div>
 </section>
 
-<div class="layout">
-  <nav class="sidebar" aria-label="Услуги">
-    <div class="sb-label">Аудиты</div>
-    <button class="sb-item active" type="button" data-svc="seo" aria-pressed="true"><span class="sb-icon" style="background:rgba(124,108,252,.15)" aria-hidden="true">🔎</span><span class="sb-name">SEO-оптимизация</span><span class="sb-price">от 1 500 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="links" aria-pressed="false"><span class="sb-icon" style="background:rgba(96,165,250,.15)" aria-hidden="true">🔗</span><span class="sb-name">Ссылочный профиль</span><span class="sb-price">от 2 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="top" aria-pressed="false"><span class="sb-icon" style="background:rgba(251,191,36,.15)" aria-hidden="true">🏆</span><span class="sb-name">Продвижение в топ</span><span class="sb-price">от 3 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="onpage" aria-pressed="false"><span class="sb-icon" style="background:rgba(52,211,153,.15)" aria-hidden="true">⚙️</span><span class="sb-name">Внутренняя оптимизация</span><span class="sb-price">от 2 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="semantic" aria-pressed="false"><span class="sb-icon" style="background:rgba(248,113,113,.15)" aria-hidden="true">🧠</span><span class="sb-name">Семантическое ядро</span><span class="sb-price">от 1 500 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="traffic" aria-pressed="false"><span class="sb-icon" style="background:rgba(167,139,250,.15)" aria-hidden="true">👥</span><span class="sb-name">Посетители на сайт</span><span class="sb-price">от 2 500 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="behavior" aria-pressed="false"><span class="sb-icon" style="background:rgba(251,146,60,.15)" aria-hidden="true">🎭</span><span class="sb-name">Поведенческие факторы</span><span class="sb-price">от 2 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="metrics" aria-pressed="false"><span class="sb-icon" style="background:rgba(52,211,153,.15)" aria-hidden="true">📊</span><span class="sb-name">Метрики и счётчики</span><span class="sb-price">от 1 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="analysis" aria-pressed="false"><span class="sb-icon" style="background:rgba(96,165,250,.15)" aria-hidden="true">🔭</span><span class="sb-name">Анализ сайтов и рынка</span><span class="sb-price">от 2 500 ₽</span></button>
-    <div class="sb-label">Технические</div>
-    <button class="sb-item" type="button" data-svc="perf" aria-pressed="false"><span class="sb-icon" style="background:rgba(251,191,36,.15)" aria-hidden="true">⚡</span><span class="sb-name">Производительность</span><span class="sb-price">от 1 500 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="tech" aria-pressed="false"><span class="sb-icon" style="background:rgba(96,165,250,.15)" aria-hidden="true">🛠</span><span class="sb-name">Технический аудит</span><span class="sb-price">от 2 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="security" aria-pressed="false"><span class="sb-icon" style="background:rgba(248,113,113,.15)" aria-hidden="true">🔒</span><span class="sb-name">Безопасность</span><span class="sb-price">от 1 500 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="mobile" aria-pressed="false"><span class="sb-icon" style="background:rgba(167,139,250,.15)" aria-hidden="true">📱</span><span class="sb-name">Мобильный аудит</span><span class="sb-price">от 1 000 ₽</span></button>
-    <button class="sb-item" type="button" data-svc="content" aria-pressed="false"><span class="sb-icon" style="background:rgba(52,211,153,.15)" aria-hidden="true">📝</span><span class="sb-name">Контент</span><span class="sb-price">от 1 500 ₽</span></button>
-  </nav>
-  <div class="content" id="content">
-    <article class="svc active" id="svc-seo" data-title="SEO-оптимизация" data-audit="от 1 500 ₽" data-setup="от 5 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🔎</div>
-          <h2 class="svc-title">SEO-оптимизация</h2>
-          <p class="svc-tagline">Комплексная проверка того, как поисковики видят ваш сайт. Находим всё, что мешает попасть в топ Яндекса и Google.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Критическое влияние на трафик</span>
-            <span class="tag time">⏱ Срок: 1–2 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="seo">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="seo">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 5 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>SEO-аудит — это рентген вашего сайта для поисковых систем. Проверяем, могут ли роботы найти, прочитать и правильно проиндексировать каждую страницу.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Без правильной SEO-настройки сайт остаётся невидимым для поисковиков, даже если в дизайн вложены большие деньги. Большинство людей не листают дальше первой страницы выдачи.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">robots.txt и sitemap.xml</div><div class="cd">Проверяем, есть ли эти файлы и правильно ли они настроены. Без них поисковики хуже понимают структуру сайта: индексируют лишнее и пропускают важное.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">Уникальные title и description</div><div class="cd">У каждой страницы должны быть свой заголовок и описание с ключевыми словами. Если они одинаковые на всех страницах, поисковик не понимает, чем страницы отличаются.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🟡</span><div class="cb"><div class="cn">Open Graph теги</div><div class="cd">Как выглядит ссылка на ваш сайт во ВКонтакте и Telegram. Без картинки и описания в превью по ссылке кликают реже.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🟡</span><div class="cb"><div class="cn">Микроразметка Schema.org (JSON-LD)</div><div class="cd">Структурированные данные помогают поисковикам показывать в выдаче цену, рейтинг, адрес или дату. Расширенный сниппет заметнее обычного.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">Soft-404 ошибки</div><div class="cd">Несуществующие страницы должны отдавать код 404. Иначе в индекс попадает мусор, и это тянет вниз весь сайт.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Правильная SEO-настройка приводит посетителей из поиска без оплаты каждого клика. А большую часть кликов по запросу забирают первые позиции выдачи.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-links" data-title="Ссылочный профиль" data-audit="от 2 000 ₽" data-setup="от 8 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🔗</div>
-          <h2 class="svc-title">Ссылочный профиль</h2>
-          <p class="svc-tagline">Анализ внешних ссылок на ваш сайт. Хорошие ссылки поднимают позиции, а плохие могут привести к фильтрам поисковиков.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Сильное влияние на позиции</span>
-            <span class="tag time">⏱ Срок: 2–3 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="links">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="links">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 8 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Ссылки с других сайтов на ваш — один из важных факторов ранжирования. Поисковики считают их «голосами доверия»: чем авторитетнее сайт, который на вас ссылается, тем больше пользы.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Ссылки с мусорных сайтов и купленные по серым схемам могут привести к санкциям, вплоть до вылета из поиска. Качественные ссылки, наоборот, — один из самых сильных инструментов роста позиций.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🔍</span><div class="cb"><div class="cn">Количество и качество доноров</div><div class="cd">Считаем, сколько разных сайтов ссылаются на вас и насколько они авторитетны. Десяток ссылок с трастовых сайтов полезнее тысячи со спамных.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🚨</span><div class="cb"><div class="cn">Токсичные ссылки</div><div class="cd">Находим ссылки, которые вредят сайту: с закрытых сеток, PBN и сателлитов. Готовим файл для их отклонения в Google (disavow).</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📊</span><div class="cb"><div class="cn">Анкорный профиль</div><div class="cd">Смотрим тексты ссылок. Неестественный профиль, где почти все анкоры — ключевые слова, выдаёт покупку ссылок и грозит фильтром.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔗</span><div class="cb"><div class="cn">Битые входящие ссылки</div><div class="cd">Ссылки, которые ведут на удалённые страницы, теряют вес. Настраиваем редиректы или восстанавливаем страницы.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🎯</span><div class="cb"><div class="cn">Анализ ссылок конкурентов</div><div class="cd">Смотрим, откуда ссылаются на сайты из топа по вашим запросам, и находим, где получить такие же ссылки.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Качественные внешние ссылки остаются одним из ключевых факторов ранжирования, особенно по конкурентным запросам. Аудит показывает, какие ссылки помогают, какие вредят и где взять новые.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-top" data-title="Продвижение в топ" data-audit="от 3 000 ₽" data-setup="от 15 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🏆</div>
-          <h2 class="svc-title">Продвижение в топ</h2>
-          <p class="svc-tagline">Разбираем, почему сайт не в топе, и составляем план, как туда попасть. В аудит входят анализ конкурентов и стратегия.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Стратегический уровень</span>
-            <span class="tag time">⏱ Срок: 3–5 дней</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 3 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="top">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="top">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 15 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Аудит для продвижения в топ — это не просто список ошибок. Это анализ конкурентов: почему они выше вас и что сделать, чтобы их обойти.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Без стратегии можно годами «чинить» SEO и не расти. Часто сайт не в топе не из-за технических ошибок, а потому что конкуренты лучше отвечают на запросы пользователей.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🏆</span><div class="cb"><div class="cn">Анализ топ-10 конкурентов</div><div class="cd">Смотрим, что делают сайты, которые уже в топе: контент, ссылки, структура, скорость. Находим, что можно взять и сделать лучше.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📍</span><div class="cb"><div class="cn">Текущие позиции</div><div class="cd">Фиксируем, по каким запросам сайт уже виден, даже в топ-50. Это кандидаты на быстрые победы.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🎯</span><div class="cb"><div class="cn">Gap-анализ</div><div class="cd">Что есть у конкурентов и чего нет у вас: страницы, разделы, типы контента, ссылки.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📅</span><div class="cb"><div class="cn">Дорожная карта на 3–6 месяцев</div><div class="cd">План по приоритетам: что делать в первый месяц, что во второй и каких результатов ждать.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">💡</span><div class="cb"><div class="cn">Быстрые победы</div><div class="cd">Запросы, по которым вы на 4–10 месте: небольшая доработка страницы часто поднимает их в первую тройку.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Чем выше позиция, тем больше кликов: переход с конца первой страницы в первую тройку обычно увеличивает трафик по запросу в разы. Дорожная карта показывает, по каким запросам это реально.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-onpage" data-title="Внутренняя оптимизация" data-audit="от 2 000 ₽" data-setup="от 7 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">⚙️</div>
-          <h2 class="svc-title">Внутренняя оптимизация</h2>
-          <p class="svc-tagline">Настройка каждой страницы под поисковые запросы: заголовки, тексты, структура, перелинковка — всё, что внутри вашего сайта.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Прямое влияние на позиции</span>
-            <span class="tag time">⏱ Срок: 2–3 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="onpage">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="onpage">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 7 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Внутренняя оптимизация — это настройка каждой страницы так, чтобы поисковик понял, о чём она, и показывал её по нужным запросам. Заголовки, тексты, адреса страниц, внутренние ссылки.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Даже хорошие внешние ссылки не помогут, если страницы плохо оптимизированы. Поисковик оценивает, насколько страница отвечает на запрос пользователя.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">📝</span><div class="cb"><div class="cn">Заголовки H1–H6</div><div class="cd">Заголовки должны логично вести от темы к деталям. H1 на странице один, и в нём главный запрос.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔗</span><div class="cb"><div class="cn">Внутренняя перелинковка</div><div class="cd">Ссылки между страницами передают вес и помогают человеку найти нужное. Блоки «Похожие товары» или «Читайте также» — простой способ снизить отказы.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🖼</span><div class="cb"><div class="cn">Alt-тексты картинок</div><div class="cd">Описания изображений для поисковиков. Картинки с правильным alt попадают в поиск по картинкам, а это дополнительный трафик.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔗</span><div class="cb"><div class="cn">Структура URL</div><div class="cd">Читаемые адреса вроде /uslugi/remont-iphone лучше цифровых вроде /page?id=12345 и для людей, и для поисковиков.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📊</span><div class="cb"><div class="cn">LSI-слова в текстах</div><div class="cd">Синонимы и связанные слова делают текст релевантнее в глазах поисковика. Не спам ключами, а естественный текст.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Внутренняя оптимизация — самый быстрый способ поднять позиции по запросам, по которым сайт уже виден. Первые изменения в выдаче обычно заметны через несколько недель после внедрения.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-semantic" data-title="Семантическое ядро" data-audit="от 1 500 ₽" data-setup="от 6 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🧠</div>
-          <h2 class="svc-title">Семантическое ядро</h2>
-          <p class="svc-tagline">Собираем все запросы, по которым клиенты ищут вас в поиске. Это основа всей SEO-стратегии.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Фундамент SEO</span>
-            <span class="tag time">⏱ Срок: 2–4 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="semantic">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="semantic">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 6 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Семантическое ядро — полный список запросов, по которым потенциальные клиенты ищут ваши услуги. На нём строятся страницы, тексты и реклама.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Без семантики страницы создаются наугад, а тексты пишутся не под те запросы. Правильное ядро показывает, что именно ищут люди, и вы делаете именно это.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🔍</span><div class="cb"><div class="cn">Сбор ключевых запросов</div><div class="cd">Собираем запросы из Яндекс Вордстата, поисковых подсказок и у конкурентов. Например, для автосервиса: «замена масла цена», «автосервис рядом», «диагностика подвески».</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🗂</span><div class="cb"><div class="cn">Кластеризация</div><div class="cd">Группируем запросы по темам и намерениям. Каждый кластер — отдельная страница сайта, и структура строится под реальный спрос.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">💎</span><div class="cb"><div class="cn">Низкочастотные запросы</div><div class="cd">«Длинный хвост» — запросы с небольшой частотой, но высокой конверсией. Тот, кто ищет «замена масла в вариаторе цена», уже почти готовый клиент.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">❌</span><div class="cb"><div class="cn">Минус-слова</div><div class="cd">Запросы, которые приводят нецелевых посетителей. Исключаем их: это экономит рекламный бюджет и улучшает поведенческие факторы.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📈</span><div class="cb"><div class="cn">Частотность и конкуренция</div><div class="cd">Определяем, по каким запросам можно быстро выйти в топ, а по каким нужна долгая работа.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Семантическое ядро — это карта спроса. С ним вы делаете страницы и тексты под то, что люди реально ищут, а не наугад.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-traffic" data-title="Посетители на сайт" data-audit="от 2 500 ₽" data-setup="от 9 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">👥</div>
-          <h2 class="svc-title">Посетители на сайт</h2>
-          <p class="svc-tagline">Разбираем, откуда приходят посетители, кто они и почему уходят, ничего не купив. Основа для роста трафика.</p>
-          <div class="tags-row">
-            <span class="tag impact-med">● Влияние на конверсию</span>
-            <span class="tag time">⏱ Срок: 1–2 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="traffic">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="traffic">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 9 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Аудит трафика — анализ всех источников посетителей: поиск, соцсети, прямые заходы, реклама. Понимаем, кто приходит, откуда и что делает на сайте.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Не понимая, откуда трафик и почему он уходит, его невозможно увеличить. Может оказаться, что большая часть посетителей приходит по нецелевым запросам и сразу уходит.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">📊</span><div class="cb"><div class="cn">Источники трафика</div><div class="cd">По Яндекс Метрике и другим счётчикам смотрим соотношение поиска, прямых заходов, соцсетей и переходов с других сайтов.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">👤</span><div class="cb"><div class="cn">Портрет аудитории</div><div class="cd">Возраст, пол, устройства, география. Подтверждаем или опровергаем ваши представления о клиентах.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🚪</span><div class="cb"><div class="cn">Страницы входа и выхода</div><div class="cd">С каких страниц приходят и на каких уходят. Страница, с которой часто уходят, — кандидат на доработку.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔄</span><div class="cb"><div class="cn">Анализ воронки</div><div class="cd">Путь от первого визита до заявки или покупки. Где теряются посетители, там и точки роста.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📱</span><div class="cb"><div class="cn">Телефон и компьютер</div><div class="cd">Сравниваем поведение на телефоне и компьютере. Если с телефона заявок заметно меньше, на мобильной версии есть проблемы с удобством.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Понимание трафика позволяет вкладываться в каналы, которые работают, и перестать тратить деньги на те, что не приводят клиентов.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-behavior" data-title="Поведенческие факторы" data-audit="от 2 000 ₽" data-setup="от 7 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🎭</div>
-          <h2 class="svc-title">Поведенческие факторы</h2>
-          <p class="svc-tagline">Как люди ведут себя на сайте: время на странице, глубина просмотра, отказы. Для Яндекса это прямой сигнал качества.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Прямой фактор Яндекса</span>
-            <span class="tag time">⏱ Срок: 1–2 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="behavior">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="behavior">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 7 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Яндекс учитывает поведение пользователей при ранжировании. Если люди быстро возвращаются с сайта в поиск, позиции падают. Если находят ответ и остаются, позиции растут.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Можно идеально настроить SEO и всё равно стоять низко из-за большого числа отказов. Поведение посетителей показывает поисковику, насколько хорош сайт.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">⏱</span><div class="cb"><div class="cn">Время на сайте</div><div class="cd">Если люди уходят меньше чем через минуту, часто это значит, что сайт не дал им ответа. Ищем причины и исправляем.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📊</span><div class="cb"><div class="cn">Показатель отказов</div><div class="cd">Доля посетителей, которые ушли сразу. Нормальный уровень зависит от типа сайта, поэтому сравниваем с похожими сайтами в нише.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📜</span><div class="cb"><div class="cn">Глубина просмотра</div><div class="cd">Сколько страниц смотрит один посетитель. Чем больше, тем выше вовлечённость.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🖱</span><div class="cb"><div class="cn">Карта кликов и скроллинга</div><div class="cd">Куда кликают и до какого места долистывают страницу. Видно, что интересует людей, а что они пропускают.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔁</span><div class="cb"><div class="cn">Возвращаемость</div><div class="cd">Доля посетителей, которые вернулись на сайт. Высокая возвращаемость — признак доверия.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Улучшение поведенческих факторов — один из сильных рычагов роста в Яндексе: сайт, на котором люди находят ответ, поисковик показывает чаще.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-metrics" data-title="Метрики и счётчики" data-audit="от 1 000 ₽" data-setup="от 3 500 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">📊</div>
-          <h2 class="svc-title">Метрики и счётчики</h2>
-          <p class="svc-tagline">Настройка аналитики: Яндекс Метрика, цели, события. Без неё вы управляете сайтом вслепую.</p>
-          <div class="tags-row">
-            <span class="tag impact-med">● Основа для принятия решений</span>
-            <span class="tag time">⏱ Срок: 1 день</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="metrics">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="metrics">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 3 500 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Аудит аналитики — проверяем, правильно ли настроены счётчики и фиксируются ли все важные действия посетителей: заявки, звонки, покупки, нажатия на кнопки.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Без аналитики непонятно, что работает, а что нет, и невозможно улучшить то, что не измеряешь. Правильные цели показывают отдачу каждого канала.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">📍</span><div class="cb"><div class="cn">Яндекс Метрика</div><div class="cd">Установлен ли счётчик, нет ли двойных кодов, правильно ли считаются визиты, в том числе на сайтах на React и Vue.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🎯</span><div class="cb"><div class="cn">Цели и конверсии</div><div class="cd">Настройка целей: заявка, звонок, покупка, переход в мессенджер. Без целей не видно, откуда приходят реальные клиенты.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🛒</span><div class="cb"><div class="cn">Электронная коммерция</div><div class="cd">Если на сайте есть оплата, настраиваем отслеживание заказов и дохода по каналам.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🗺</span><div class="cb"><div class="cn">Пути посетителей</div><div class="cd">Как люди переходят между страницами. Помогает найти узкие места в воронке.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📬</span><div class="cb"><div class="cn">UTM-разметка</div><div class="cd">Метки на ссылках из соцсетей и рекламы. Без них не видно, какой канал приводит посетителей.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Правильно настроенная аналитика показывает, сколько стоит клиент из каждого канала. Решения принимаются по цифрам, а не наугад.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-analysis" data-title="Анализ сайтов и рынка" data-audit="от 2 500 ₽" data-setup="от 10 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🔭</div>
-          <h2 class="svc-title">Анализ сайтов и рынка</h2>
-          <p class="svc-tagline">Подробный анализ конкурентов: трафик, ссылки, запросы, контент. Находим, что работает в вашей нише.</p>
-          <div class="tags-row">
-            <span class="tag impact-med">● Стратегическое преимущество</span>
-            <span class="tag time">⏱ Срок: 3–5 дней</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="analysis">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="analysis">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 10 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Анализ конкурентов — изучаем главных игроков ниши: откуда у них трафик, какие страницы приносят больше всего посетителей и по каким запросам они в топе.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Конкуренты уже проверили, что работает. Берём лучшее и делаем лучше — это самый быстрый путь к росту.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🏅</span><div class="cb"><div class="cn">Кто конкурирует в поиске</div><div class="cd">Кто реально соперничает с вами в выдаче, не всегда очевидно. Главным конкурентом может оказаться агрегатор или блог.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📈</span><div class="cb"><div class="cn">Трафик конкурентов</div><div class="cd">Оцениваем посещаемость конкурентов по открытым данным и сервисам аналитики. Понимаем потенциал ниши.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">💎</span><div class="cb"><div class="cn">Лучшие страницы конкурентов</div><div class="cd">Какие страницы приносят им больше всего трафика. Туда стоит целиться в первую очередь.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📝</span><div class="cb"><div class="cn">Анализ контента</div><div class="cd">Какой формат работает в нише: подробные статьи, карточки услуг, отзывы, видео.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🗓</span><div class="cb"><div class="cn">Сезонность спроса</div><div class="cd">Когда в вашей нише пик спроса. Готовим страницы и тексты заранее, за 2–3 месяца до пика.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Анализ конкурентов показывает, что уже работает в вашей нише. Вы перестаёте угадывать и действуете по проверенным подходам.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-perf" data-title="Производительность" data-audit="от 1 500 ₽" data-setup="от 5 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">⚡</div>
-          <h2 class="svc-title">Производительность</h2>
-          <p class="svc-tagline">Google учитывает скорость загрузки при ранжировании. Медленный сайт — это ниже позиции и больше отказов.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Фактор ранжирования Google</span>
-            <span class="tag time">⏱ Срок: 1–2 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="perf">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="perf">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 5 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Аудит производительности — замеряем Core Web Vitals (LCP, INP, CLS), смотрим вес ресурсов, настройки сервера и кеширования. Находим, что тормозит сайт и как это исправить.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Каждая лишняя секунда загрузки снижает конверсию, особенно на мобильном интернете. И Google учитывает скорость, когда решает, кого показать выше.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">Сжатие Gzip и Brotli</div><div class="cd">Текстовые файлы должны сжиматься перед отправкой. Сжатие обычно уменьшает вес JS и CSS в несколько раз.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">⚡</span><div class="cb"><div class="cn">Core Web Vitals</div><div class="cd">LCP — загрузка главного контента, INP — отклик на действия, CLS — стабильность вёрстки. Эти метрики Google использует при оценке страниц.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📦</span><div class="cb"><div class="cn">Размер JavaScript</div><div class="cd">Тяжёлый JavaScript долго грузится и выполняется на телефонах. Находим, что занимает место, и убираем лишнее.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🖼</span><div class="cb"><div class="cn">Оптимизация изображений</div><div class="cd">WebP вместо JPEG и PNG, ленивая загрузка, правильные размеры. Картинки — частая причина медленной загрузки.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">💾</span><div class="cb"><div class="cn">Кеширование</div><div class="cd">Правильные заголовки Cache-Control, чтобы при повторном визите сайт открывался мгновенно.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Быстрый сайт удерживает больше посетителей и чаще доводит их до заявки. Плюс это сигнал качества для Google.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-tech" data-title="Технический аудит" data-audit="от 2 000 ₽" data-setup="от 6 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🛠</div>
-          <h2 class="svc-title">Технический аудит</h2>
-          <p class="svc-tagline">Инфраструктура сайта: SSL, редиректы, серверный рендеринг, ошибки. База, без которой SEO не работает.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Критическая основа</span>
-            <span class="tag time">⏱ Срок: 1–2 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 2 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="tech">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="tech">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 6 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Технический аудит — проверка инфраструктуры: сервер, SSL-сертификат, редиректы, то, как сайт видят поисковые роботы. Без технической базы остальные SEO-работы бесполезны.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Сайты на React или Vue без серверного рендеринга часто плохо индексируются: поисковый робот видит почти пустую страницу вместо контента.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">Серверный рендеринг (SSR/SSG)</div><div class="cd">Проверяем, что сервер отдаёт контент без выполнения JavaScript. Для сайтов-SPA на React это частая критическая проблема.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔴</span><div class="cb"><div class="cn">Редирект с www</div><div class="cd">www.сайт.ru должен перенаправлять на сайт.ru (или наоборот) с кодом 301. Иначе поисковик видит два сайта, и они делят вес.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔒</span><div class="cb"><div class="cn">SSL-сертификат</div><div class="cd">Проверяем срок действия, покрывает ли сертификат www и правильно ли собрана цепочка.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📱</span><div class="cb"><div class="cn">Мобильная адаптивность</div><div class="cd">Google оценивает сайт глазами мобильного пользователя (mobile-first indexing).</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🚫</span><div class="cb"><div class="cn">Страница 404</div><div class="cd">Своя страница 404 с навигацией удерживает человека, вместо того чтобы он ушёл с сайта.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Устранение технических ошибок — фундамент SEO. Пока они есть, остальные работы дают намного меньше эффекта.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-security" data-title="Безопасность" data-audit="от 1 500 ₽" data-setup="от 4 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">🔒</div>
-          <h2 class="svc-title">Безопасность</h2>
-          <p class="svc-tagline">Защита сайта и данных пользователей. Предупреждения браузера о небезопасном сайте отпугивают посетителей.</p>
-          <div class="tags-row">
-            <span class="tag impact-med">● Доверие и защита</span>
-            <span class="tag time">⏱ Срок: 1 день</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="security">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="security">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 4 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Аудит безопасности — проверяем заголовки защиты, доступность админки, политику CORS и нет ли секретов в публичном коде.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Надпись «Не защищено» в браузере отпугивает посетителей. А утечка данных пользователей — это удар по репутации и штрафы по 152-ФЗ.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">🛡</span><div class="cb"><div class="cn">Заголовки безопасности</div><div class="cd">Content-Security-Policy, X-Frame-Options, X-Content-Type-Options. Защита от кликджекинга, XSS и других атак.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔐</span><div class="cb"><div class="cn">Защита админки</div><div class="cd">admin.сайт.ru не должен попадать в поиск, и его лучше закрыть паролем или доступом по IP.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔑</span><div class="cb"><div class="cn">Утечка секретов</div><div class="cd">Ключи API и токены не должны попадать в публичный JavaScript. Проверяем каждый файл.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🌐</span><div class="cb"><div class="cn">Политика CORS</div><div class="cd">API принимает запросы только с вашего домена, а не от всех подряд.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔒</span><div class="cb"><div class="cn">HSTS</div><div class="cd">Браузер всегда открывает сайт по HTTPS: защита от атак с понижением до HTTP.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Безопасный сайт — это доверие посетителей и поисковиков. Сайты без HTTPS браузер помечает как небезопасные, и с них уходят.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-mobile" data-title="Мобильный аудит" data-audit="от 1 000 ₽" data-setup="от 3 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">📱</div>
-          <h2 class="svc-title">Мобильный аудит</h2>
-          <p class="svc-tagline">Google оценивает сайт по мобильной версии. Если на телефоне неудобно, страдают и позиции, и заявки.</p>
-          <div class="tags-row">
-            <span class="tag impact-high">● Mobile-first индексация</span>
-            <span class="tag time">⏱ Срок: 1 день</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 000 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="mobile">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="mobile">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 3 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Мобильный аудит — проверяем, как сайт выглядит и работает на телефоне. Google индексирует сайты по мобильной версии (mobile-first indexing).</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>На многих сайтах большинство посетителей приходит с телефонов. Если сайт неудобен на телефоне, люди уходят, а поисковик это видит.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">📐</span><div class="cb"><div class="cn">Viewport и адаптивность</div><div class="cd">Правильное масштабирование на экранах шириной от 320 до 430 px.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">👆</span><div class="cb"><div class="cn">Размер кнопок</div><div class="cd">Кнопки и ссылки не меньше 44×44 px, чтобы по ним легко попадать пальцем.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔤</span><div class="cb"><div class="cn">Читаемый шрифт</div><div class="cd">Основной текст не мельче 16 px, иначе его приходится увеличивать.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">↔️</span><div class="cb"><div class="cn">Горизонтальный скролл</div><div class="cd">Контент не должен вылезать за ширину экрана — это одна из частых проблем.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📞</span><div class="cb"><div class="cn">Телефон и формы</div><div class="cd">Номер телефона нажимается и сразу звонит, формы удобно заполнять с телефона, а клавиатура подходит под поле.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Удобная мобильная версия — это и позиции, и заявки: с телефона люди решают быстро и уходят при первом неудобстве.</div>
-      </div>
-    </article>
-    <article class="svc" id="svc-content" data-title="Контент" data-audit="от 1 500 ₽" data-setup="от 5 000 ₽">
-      <div class="svc-hero">
-        <div>
-          <div class="svc-icon-big" aria-hidden="true">📝</div>
-          <h2 class="svc-title">Контент</h2>
-          <p class="svc-tagline">Качество и полнота контента. Хороший контент приводит посетителей из поиска без рекламы.</p>
-          <div class="tags-row">
-            <span class="tag impact-med">● Долгосрочный трафик</span>
-            <span class="tag time">⏱ Срок: 2–3 дня</span>
-          </div>
-        </div>
-        <div class="price-block">
-          <div class="price-label">Аудит</div>
-          <div class="price-val">от 1 500 ₽</div>
-          <div class="price-note">Детальный отчёт и рекомендации</div>
-          <button class="buy-btn" type="button" data-order="audit" data-svc="content">🎯 Заказать аудит</button>
-          <button class="setup-btn" type="button" data-order="setup" data-svc="content">⚙️ Заказать настройку</button>
-          <div class="setup-price">Настройка от 5 000 ₽</div>
-        </div>
-      </div>
-      <div class="sections">
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">💡</span>Что это такое</h3>
-          <p>Контент-аудит — оцениваем качество и уникальность текстов, соответствие поисковым запросам и есть ли на сайте все нужные страницы: юридические, о компании, контакты.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🎯</span>Зачем это нужно</h3>
-          <p>Google оценивает опыт, экспертность, авторитетность и надёжность автора и сайта (E-E-A-T). Качественный контент — главный долгосрочный способ получать посетителей из поиска.</p>
-        </div>
-        <div class="sec">
-          <h3><span class="sec-icon" aria-hidden="true">🔍</span>Что проверяем</h3>
-          <ul class="checks-list">
-          <li class="check-item"><span class="ci" aria-hidden="true">✍️</span><div class="cb"><div class="cn">Уникальность и качество</div><div class="cd">Тексты должны быть уникальными и полезными. Копипаст и «тонкий» контент попадают под фильтры: Panda у Google, «Баден-Баден» у Яндекса.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📋</span><div class="cb"><div class="cn">Юридические страницы</div><div class="cd">Политика конфиденциальности, пользовательское соглашение, оферта. Политика обработки персональных данных обязательна по 152-ФЗ.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🖼</span><div class="cb"><div class="cn">Alt-тексты картинок</div><div class="cd">Описания для поисковиков и незрячих пользователей. Картинки с правильным alt попадают в поиск по картинкам.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">🔗</span><div class="cb"><div class="cn">Внутренняя перелинковка</div><div class="cd">Ссылки между разделами и материалами удерживают посетителя и передают вес страницам.</div></div></li>
-          <li class="check-item"><span class="ci" aria-hidden="true">📞</span><div class="cb"><div class="cn">Контакты и призыв к действию</div><div class="cd">Понятный следующий шаг и контакты на каждой странице. Без этого трафик не превращается в заявки.</div></div></li>
-          </ul>
-        </div>
-        <div class="effect"><b>📈 Влияние на позиции и трафик</b>Качественный контент работает долго: одна хорошая статья может приводить клиентов годами без дополнительных вложений.</div>
-      </div>
-    </article>
+<section class="sec-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Где утекают деньги</div>
+      <h2 class="h2">Сайт есть, а заявок мало</h2>
+      <p class="lead">Чаще всего дело не в дизайне и не в рекламе, а в нескольких незаметных проблемах.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="num">01</div><h3>Долго открывается</h3><p>С телефона страница грузится 4–5 секунд. Часть людей закрывает её, так и не увидев ваше предложение.</p></div>
+      <div class="card"><div class="num">02</div><h3>Поиск не видит</h3><p>Важные страницы закрыты от Яндекса или выглядят в выдаче невнятно. Клиенты находят конкурентов.</p></div>
+      <div class="card"><div class="num">03</div><h3>Неудобно оставить заявку</h3><p>Кнопки прыгают, форма теряется на телефоне. Человек хотел купить, но не справился.</p></div>
+      <div class="card"><div class="num">04</div><h3>Нейросети советуют других</h3><p>Люди всё чаще спрашивают Алису и ChatGPT. Если о вас там нет ни слова, этот поток уходит мимо.</p></div>
+    </div>
   </div>
-</div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Бесплатная проверка</div>
+      <h2 class="h2">14 вещей, которые мы проверяем</h2>
+      <p class="lead">По каждому пункту вы увидите зелёный, жёлтый или красный цвет и одну фразу о том, чем это грозит бизнесу.</p>
+    </div>
+    <ol class="list14">
+      <li><div><b>Скорость главного экрана</b><span>Сколько секунд человек ждёт, пока увидит ваше предложение</span></div></li>
+      <li><div><b>Первое появление на экране</b><span>Не смотрит ли посетитель на белый экран</span></div></li>
+      <li><div><b>Подвисания при загрузке</b><span>Реагируют ли кнопки и меню сразу</span></div></li>
+      <li><div><b>Прыгающие кнопки</b><span>Не промахивается ли клиент мимо кнопки «Заказать»</span></div></li>
+      <li><div><b>Вес картинок</b><span>Не тормозят ли сайт тяжёлые фото</span></div></li>
+      <li><div><b>Удобство на телефоне</b><span>Не приходится ли увеличивать страницу пальцами</span></div></li>
+      <li><div><b>Защищённое соединение</b><span>Не пугает ли браузер посетителей предупреждением</span></div></li>
+      <li><div><b>Открыт ли сайт для поиска</b><span>Может ли Яндекс вообще показать страницу</span></div></li>
+      <li><div><b>Правила для поисковиков</b><span>Нет ли ошибок в robots.txt, из-за которых сайт выпадает из поиска</span></div></li>
+      <li><div><b>Заголовок в поиске</b><span>Понятно ли из выдачи, что вы предлагаете</span></div></li>
+      <li><div><b>Описание в поиске</b><span>Хочется ли кликнуть именно на вас</span></div></li>
+      <li><div><b>Дубли страниц</b><span>Не путается ли поисковик, какую страницу показывать</span></div></li>
+      <li><div><b>Подписи картинок и ссылок</b><span>Понимает ли поиск, о чём страница</span></div></li>
+      <li><div><b>Опыт реальных посетителей</b><span>Как сайт работал у людей за последние 28 дней</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec-soft" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Калькулятор</div>
+      <h2 class="h2">Сколько денег может приносить сайт</h2>
+      <p class="lead">Подставьте свои цифры. Их можно посмотреть в Яндекс Метрике или прикинуть на глаз.</p>
+    </div>
+    <div class="calc">
+      <form class="calc-form" id="calcForm" onsubmit="return false">
+        <div class="field"><label for="cVisits">Посетителей в месяц</label><input id="cVisits" type="number" inputmode="numeric" min="0" step="100" value="3000"></div>
+        <div class="field"><label for="cConv">Сколько из 100 посетителей оставляют заявку</label><input id="cConv" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2"><small>Обычно от 1 до 4</small></div>
+        <div class="field"><label for="cCheck">Сколько в среднем приносит одна заявка, ₽</label><input id="cCheck" type="number" inputmode="numeric" min="0" step="500" value="5000"><small>Средний чек с учётом тех, кто не купил</small></div>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <div class="calc-now">Сейчас сайт приносит примерно</div>
+        <div class="calc-big" id="cNow">—</div>
+        <div class="calc-now" id="cLeads"></div>
+        <div class="calc-rows">
+          <div class="calc-row"><span>Если заявок станет на 10% больше</span><b id="c10">—</b></div>
+          <div class="calc-row"><span>Если заявок станет на 20% больше</span><b id="c20">—</b></div>
+        </div>
+        <p class="calc-note">Это расчёт по вашим цифрам, а не обещание результата. Он показывает, сколько стоит каждая потерянная заявка и есть ли смысл чинить сайт.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Цены</div>
+      <h2 class="h2">Три шага: найти, понять, исправить</h2>
+      <p class="lead">Начните с бесплатной проверки. Дальше решайте сами, нужно ли идти глубже.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Экспресс-проверка</h3>
+        <p class="for">Понять, есть ли проблема</p>
+        <div class="price">0 ₽</div>
+        <div class="term">60 секунд, прямо на этой странице</div>
+        <ul>
+          <li>14 пунктов со светофором</li>
+          <li>Три главные проблемы сверху</li>
+          <li>Простые объяснения без терминов</li>
+        </ul>
+        <a class="btn btn-ghost" href="#top" data-focus-check>Проверить сайт</a>
+      </div>
+      <div class="plan main">
+        <span class="badge">Чаще всего выбирают</span>
+        <h3>Полный аудит</h3>
+        <p class="for">Для сайта, который «не приносит»</p>
+        <div class="price">8 900 ₽</div>
+        <div class="term">Готово за 2–3 дня</div>
+        <ul>
+          <li>Проверяем весь сайт, а не одну страницу</li>
+          <li>Пять проблем, которые стоят вам денег больше всего</li>
+          <li>План на 3 месяца: что делать и в каком порядке</li>
+          <li>Инструкции под Tilda, WordPress, Битрикс</li>
+          <li>Сравнение с 3–5 конкурентами</li>
+          <li>Созвон 30 минут по результатам</li>
+        </ul>
+        <a class="btn btn-primary js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Заказать аудит</a>
+      </div>
+      <div class="plan">
+        <h3>Исправим под ключ</h3>
+        <p class="for">Если не хотите разбираться сами</p>
+        <div class="price">32 000 ₽</div>
+        <div class="term">До 14 дней</div>
+        <ul>
+          <li>Исправляем всё, что нашёл аудит</li>
+          <li>Ускоряем сайт, чиним ошибки для поиска</li>
+          <li>Настраиваем Метрику и цели, чтобы считать заявки</li>
+          <li>Отчёт «было / стало» с цифрами</li>
+        </ul>
+        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить</a>
+      </div>
+    </div>
+    <p class="plans-note">Позиции в поиске и рост продаж не гарантирует никто, кто говорит честно. Мы гарантируем найденные и исправленные проблемы и показываем результат в цифрах.</p>
+  </div>
+</section>
+
+<section class="sec-soft">
+  <div class="wrap sample">
+    <div>
+      <div class="eyebrow">Как выглядит аудит</div>
+      <h2 class="h2">Отчёт, который понятен без SEO-специалиста</h2>
+      <p>5–7 страниц. На первой — главное: что стоит вам денег и что делать первым.</p>
+      <ul>
+        <li>Каждая проблема переведена на язык последствий</li>
+        <li>Сложность исправления, чтобы вы могли решить сами или отдать нам</li>
+        <li>Можно отдать отчёт своему разработчику как задание</li>
+      </ul>
+      <button type="button" class="btn btn-ghost js-demo">Посмотреть пример проверки</button>
+    </div>
+    <div class="paper" aria-label="Пример страницы отчёта">
+      <span class="paper-tag">пример</span>
+      <h4>5 проблем, которые стоят вам денег</h4>
+      <div class="p-sub">mysite.ru · стоматология</div>
+      <table class="tbl">
+        <thead><tr><th>Проблема</th><th>Чем грозит</th><th>Как исправить</th><th>Сложность</th></tr></thead>
+        <tbody>
+          <tr><td>Главная открывается 5 с на телефоне</td><td>Часть посетителей уходит, не дождавшись</td><td>Сжать фото на первом экране, отложить чат-виджет</td><td><span class="lvl e">просто</span></td></tr>
+          <tr><td>Страницы услуг закрыты от поиска</td><td>Яндекс не показывает их людям</td><td>Убрать запрет в настройках страницы</td><td><span class="lvl e">просто</span></td></tr>
+          <tr><td>Форма записи прячется на телефоне</td><td>Клиент хочет записаться, но не находит как</td><td>Кнопка «Записаться» внизу экрана</td><td><span class="lvl m">средне</span></td></tr>
+          <tr><td>Нет описаний в поиске</td><td>Под ссылкой случайный текст, кликают реже</td><td>Написать описание для 12 страниц</td><td><span class="lvl e">просто</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Как работаем</div>
+      <h2 class="h2">Четыре шага</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Проверка</b><span>Вы проверяете сайт здесь бесплатно и видите главные проблемы.</span><em>1 минута</em></li>
+      <li><b>Заявка</b><span>Пишете нам в Telegram. Уточняем, что для вас важно, и даём доступ к Метрике, если она есть.</span><em>в тот же день</em></li>
+      <li><b>Аудит</b><span>Проверяем весь сайт, присылаем отчёт и созваниваемся на 30 минут.</span><em>2–3 дня</em></li>
+      <li><b>Исправление</b><span>Чините сами по инструкции или поручаете нам. В конце отчёт «было / стало».</span><em>до 14 дней</em></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Дополнительно</div>
+      <h2 class="h2">Когда нужно больше</h2>
+    </div>
+    <div class="grid2">
+      <div class="card extra">
+        <h3>Видимость в нейросетях</h3>
+        <div class="price">7 900 ₽</div>
+        <p>Проверим, кого Алиса и ChatGPT советуют вместо вас по 10–15 вопросам ваших клиентов. Дадим тексты для сайта, правки карточки на Яндекс Картах и список площадок для отзывов. Хорошо работает вместе с аудитом.</p>
+        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Узнать подробнее</a>
+      </div>
+      <div class="card extra">
+        <h3>Продвижение каждый месяц</h3>
+        <div class="price">от 30 000 ₽ в месяц</div>
+        <p>Когда технические проблемы исправлены, для роста нужны статьи, новые страницы и работа с поиском. Передаём проект проверенной SEO-команде, а наш аудит становится для неё готовым заданием, платить за него второй раз не нужно.</p>
+        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить продвижение</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2">Частые вопросы</h2></div>
+    <div class="faq">
+      <details><summary>Чем бесплатная проверка отличается от аудита?</summary><p>Бесплатная проверка смотрит одну главную страницу автоматически. Аудит проверяет весь сайт: все важные страницы, то, как вас видят Яндекс и Google, путь клиента до заявки и конкурентов. И главное, в аудите есть план, что делать и в каком порядке.</p></details>
+      <details><summary>Я не разбираюсь в сайтах. Я пойму отчёт?</summary><p>Да, для этого он и сделан. Мы пишем не «LCP 4,2 с», а «страница открывается 4 секунды, часть людей уходит, не дождавшись». Технические детали для вашего разработчика вынесены отдельно.</p></details>
+      <details><summary>Мой сайт на Tilda (WordPress, Битрикс). Подойдёт?</summary><p>Да. Инструкции в аудите пишем под вашу платформу, чтобы исправления можно было сделать без программиста или отдать ему как готовое задание.</p></details>
+      <details><summary>Вы гарантируете рост заявок или выход в топ?</summary><p>Нет, и честно скажем, что так не может обещать никто. Мы гарантируем, что найдём проблемы, объясним их и, если закажете исправление, исправим и покажем результат в цифрах «было / стало».</p></details>
+      <details><summary>Какие доступы нужны?</summary><p>Для аудита достаточно адреса сайта. Если дадите гостевой доступ к Яндекс Метрике и Вебмастеру, аудит будет точнее. Для исправления понадобится доступ к сайту, его можно закрыть сразу после работ.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Начните с бесплатной проверки</h2>
+    <p>Минута, и вы будете знать, теряет ли ваш сайт клиентов.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#top" data-focus-check>Проверить сайт</a>
+      <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="ftr">
-  Рентген сайта · Экспресс-проверка работает на Google PageSpeed Insights (Lighthouse) · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a>
-</footer>
-
-<div class="modal-overlay" id="modal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div style="font-size:36px;margin-bottom:10px" id="modalIcon" aria-hidden="true">🎯</div>
-    <h2 id="modalTitle">Заказать аудит</h2>
-    <div class="modal-svc" id="modalSvc"></div>
-    <p id="modalDesc">Напишите мне — обсудим задачу, отвечу в течение часа и согласуем детали.</p>
-    <div class="modal-contact">
-      <a class="mc-btn mc-primary js-order" id="modalOrder" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">✈️ <span class="js-order-label">Написать в Telegram</span></a>
-      <a class="mc-btn mc-mail" href="mailto:support@tribesgo.com">📧 support@tribesgo.com</a>
-    </div>
-    <button class="modal-close" id="modalClose" type="button">✕ Закрыть</button>
+  <div class="wrap">
+    <span>© Рентген сайта</span>
+    <span>Проверка скорости работает на Google PageSpeed Insights · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a></span>
   </div>
-</div>
+</footer>
 
 <script>
 // ===== Настройки =====
 const CONFIG = {
-  // Куда ведут все кнопки «Заказать» и «Написать». Когда появится услуга на Кворке, вставь сюда её ссылку и поменяй подпись.
+  // Куда ведут все кнопки «Заказать», «Обсудить» и «Написать».
   ORDER_URL: 'https://t.me/pavelKostyukov',
-  ORDER_LABEL: 'Написать в Telegram',
   // Необязательный ключ Google API для PageSpeed Insights. Без ключа проверка работает, но общий бесплатный лимит Google
   // иногда заканчивается. Ключ создаётся в Google Cloud Console; ограничь его адресом pavelkostyukov.github.io/*
   PSI_KEY: '',
@@ -858,70 +498,37 @@ const CONFIG = {
 
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-// Текст из ответа Google: экранируем, затем превращаем [текст](https://…) в ссылку и `код` в <code>
-const md = s => esc(s)
-  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-  .replace(/`([^`]+)`/g, '<code>$1</code>')
 const plural = (n, one, few, many) => {
   const m10 = n % 10, m100 = n % 100
   return m10 === 1 && m100 !== 11 ? one : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? few : many
 }
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽'
+const sec = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' с'
 
-// ===== Ссылки «Заказать» =====
 document.querySelectorAll('a.js-order').forEach(a => { a.href = CONFIG.ORDER_URL })
-document.querySelectorAll('.js-order-label').forEach(el => { el.textContent = CONFIG.ORDER_LABEL })
-$('.contact-btn').setAttribute('aria-label', CONFIG.ORDER_LABEL)
+document.querySelectorAll('[data-focus-check]').forEach(a => a.addEventListener('click', () => setTimeout(() => $('#siteInput').focus({ preventScroll: true }), 400)))
 
-// ===== Вкладки услуг =====
-function show(id, updateHash){
-  const art = document.getElementById('svc-' + id)
-  if (!art) return false
-  document.querySelectorAll('.svc').forEach(a => a.classList.toggle('active', a === art))
-  document.querySelectorAll('.sb-item').forEach(b => {
-    const on = b.dataset.svc === id
-    b.classList.toggle('active', on)
-    b.setAttribute('aria-pressed', on ? 'true' : 'false')
-  })
-  if (updateHash) history.replaceState(null, '', '#' + id)
-  return true
+// ===== Калькулятор =====
+function calc(){
+  const v = Math.max(0, +$('#cVisits').value || 0)
+  const c = Math.min(100, Math.max(0, +$('#cConv').value || 0))
+  const ch = Math.max(0, +$('#cCheck').value || 0)
+  const leads = v * c / 100
+  const money = leads * ch
+  $('#cNow').textContent = rub(money) + ' в месяц'
+  const l = Math.round(leads)
+  $('#cLeads').textContent = l + ' ' + plural(l, 'заявка', 'заявки', 'заявок') + ' в месяц'
+  $('#c10').textContent = '+' + rub(money * .1) + ' в месяц'
+  $('#c20').textContent = '+' + rub(money * .2) + ' · ' + rub(money * .2 * 12) + ' за год'
 }
-document.querySelectorAll('.sb-item').forEach(b => b.addEventListener('click', () => show(b.dataset.svc, true)))
-if (!show(decodeURIComponent(location.hash.slice(1)), false)) show('seo', false)
-
-// ===== Окно заказа =====
-const modal = $('#modal')
-let lastFocus = null
-function openModal(type, id){
-  const art = document.getElementById('svc-' + id)
-  if (!art) return
-  const isAudit = type === 'audit'
-  $('#modalIcon').textContent = isAudit ? '🎯' : '⚙️'
-  $('#modalTitle').textContent = (isAudit ? 'Заказать аудит: ' : 'Заказать настройку: ') + art.dataset.title
-  $('#modalSvc').textContent = isAudit ? 'Стоимость: ' + art.dataset.audit : 'Стоимость настройки: ' + art.dataset.setup
-  $('#modalDesc').textContent = isAudit
-    ? 'Напишите мне — обсудим детали, отвечу в течение часа и согласуем, что именно проверить.'
-    : 'Напишите мне — обсудим объём работ, сроки и стоимость.'
-  lastFocus = document.activeElement
-  modal.classList.add('show')
-  $('#modalOrder').focus()
-}
-function closeModal(){
-  modal.classList.remove('show')
-  if (lastFocus) lastFocus.focus()
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-order]')
-  if (b) openModal(b.dataset.order, b.dataset.svc)
-})
-modal.addEventListener('click', e => { if (e.target === modal) closeModal() })
-$('#modalClose').addEventListener('click', closeModal)
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal() })
+document.querySelectorAll('#calcForm input').forEach(i => i.addEventListener('input', calc))
+calc()
 
 // ===== Экспресс-проверка через Google PageSpeed Insights =====
 function normalizeTarget(raw){
   const typed = String(raw || '').trim()
   if (!typed) return null
-  let s = /^https?:\/\//i.test(typed) ? typed : 'https://' + typed
+  const s = /^https?:\/\//i.test(typed) ? typed : 'https://' + typed
   let u
   try { u = new URL(s) } catch (e) { return null }
   if (!/^https?:$/.test(u.protocol)) return null
@@ -943,86 +550,102 @@ function psiUrl(target){
   return u.toString()
 }
 
-const CATS = [['performance', 'Скорость'], ['seo', 'SEO'], ['accessibility', 'Доступность'], ['best-practices', 'Лучшие практики']]
-const METRICS = [
-  ['largest-contentful-paint', 'LCP', 'главный контент'],
-  ['cumulative-layout-shift', 'CLS', 'сдвиги вёрстки'],
-  ['total-blocking-time', 'TBT', 'блокировка'],
-  ['first-contentful-paint', 'FCP', 'первый контент']
+// 14 пунктов: какие проверки Lighthouse за ними стоят и что сказать владельцу, если там проблема.
+// В ids перечислены варианты названий проверки в разных версиях Lighthouse; берём первую, у которой есть оценка.
+const POINTS = [
+  { title: 'Скорость главного экрана', prio: 2, ids: ['largest-contentful-paint'], value: true,
+    bad: 'Главный экран открывается долго. Часть посетителей уходит, не дождавшись.' },
+  { title: 'Первое появление на экране', prio: 6, ids: ['first-contentful-paint'], value: true,
+    bad: 'Несколько секунд человек смотрит на белый экран и думает, что сайт не работает.' },
+  { title: 'Подвисания при загрузке', prio: 8, ids: ['total-blocking-time'], value: true,
+    bad: 'Кнопки и меню какое-то время не реагируют на нажатия.' },
+  { title: 'Прыгающие кнопки', prio: 5, ids: ['cumulative-layout-shift'],
+    bad: 'Элементы сдвигаются при загрузке, и клиент промахивается мимо кнопки.' },
+  { title: 'Вес картинок', prio: 7, ids: ['image-delivery-insight', 'uses-optimized-images', 'modern-image-formats', 'uses-responsive-images'],
+    bad: 'Тяжёлые картинки тормозят сайт, особенно на мобильном интернете.' },
+  { title: 'Удобство на телефоне', prio: 4, ids: ['viewport', 'viewport-insight'],
+    bad: 'На телефоне страницу приходится увеличивать пальцами, оставить заявку неудобно.' },
+  { title: 'Защищённое соединение', prio: 3, ids: ['is-on-https'],
+    bad: 'Браузер может предупреждать, что сайт небезопасен. Это отпугивает клиентов.' },
+  { title: 'Открыт ли сайт для поиска', prio: 1, ids: ['is-crawlable'],
+    bad: 'Страница закрыта от поиска: Яндекс и Google не покажут её людям.' },
+  { title: 'Правила для поисковиков', prio: 1, ids: ['robots-txt'],
+    bad: 'В robots.txt ошибки. Часть сайта может выпасть из поиска.' },
+  { title: 'Заголовок в поиске', prio: 6, ids: ['document-title'],
+    bad: 'У страницы нет заголовка, в поиске она выглядит невнятно.' },
+  { title: 'Описание в поиске', prio: 9, ids: ['meta-description'],
+    bad: 'Под ссылкой в поиске случайный текст, по нему реже кликают.' },
+  { title: 'Дубли страниц', prio: 10, ids: ['canonical'],
+    bad: 'Поисковик может посчитать страницы дублями и показывать не ту.' },
+  { title: 'Подписи картинок и ссылок', prio: 11, ids: ['image-alt', 'link-text'], worst: true,
+    bad: 'Поиску сложнее понять, о чём страница и куда ведут ссылки.' },
+  { title: 'Опыт реальных посетителей', prio: 3, field: true,
+    bad: 'Реальные посетители за последние 28 дней видели медленный сайт.' }
 ]
-const SKIP_MODES = ['notApplicable', 'manual', 'informative', 'error']
-const scoreColor = v => v >= 90 ? 'var(--green)' : v >= 50 ? 'var(--yellow)' : 'var(--red)'
-const auditColor = s => s >= 0.9 ? 'var(--green)' : s >= 0.5 ? 'var(--yellow)' : 'var(--red)'
-const fieldColor = c => c === 'FAST' ? 'var(--green)' : c === 'AVERAGE' ? 'var(--yellow)' : c === 'SLOW' ? 'var(--red)' : 'var(--muted)'
-const sec = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' с'
+const SKIP_MODES = ['notApplicable', 'manual', 'error']
+const level = s => s >= 0.9 ? 'ok' : s >= 0.5 ? 'warn' : 'bad'
 
-function failing(lr, catId, threshold){
-  const cat = lr.categories && lr.categories[catId]
-  if (!cat || !Array.isArray(cat.auditRefs)) return []
-  return cat.auditRefs
-    .filter(r => r.group !== 'metrics' && r.group !== 'hidden')
-    .map(r => ({ r, a: lr.audits && lr.audits[r.id] }))
-    .filter(x => x.a && typeof x.a.score === 'number' && x.a.score < threshold && !SKIP_MODES.includes(x.a.scoreDisplayMode))
-    .sort((x, y) => (x.a.score - y.a.score) || ((y.r.weight || 0) - (x.r.weight || 0)))
-}
-
-function itemHtml(x, withDesc){
-  const a = x.a
-  return '<li><span class="li-dot" style="background:' + auditColor(a.score) + '"></span><div>' +
-    '<div class="li-t">' + md(a.title) + (a.displayValue ? ' <span class="li-v">' + esc(a.displayValue) + '</span>' : '') + '</div>' +
-    (withDesc && a.description ? '<div class="li-d">' + md(a.description) + '</div>' : '') +
-    '</div></li>'
-}
-
-function ctaHtml(){
-  return '<div class="cta">Это экспресс-проверка одной страницы инструментами Google. Полный аудит смотрит весь сайт: индексацию в Яндексе, robots.txt и sitemap, дубли и редиректы, скорость ключевых страниц, Метрику и цели. ' +
-    '<a href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать полный аудит →</a></div>'
+function evalPoint(p, data){
+  const audits = (data.lighthouseResult && data.lighthouseResult.audits) || {}
+  if (p.field) {
+    const le = data.loadingExperience
+    const cat = le && (le.overall_category || (le.metrics && le.metrics.LARGEST_CONTENTFUL_PAINT_MS && le.metrics.LARGEST_CONTENTFUL_PAINT_MS.category))
+    const map = { FAST: 'ok', AVERAGE: 'warn', SLOW: 'bad' }
+    if (!map[cat]) return { st: 'na', note: 'У сайта пока мало посетителей из Chrome, данных нет' }
+    const L = le.metrics && le.metrics.LARGEST_CONTENTFUL_PAINT_MS
+    return { st: map[cat], value: L ? sec(L.percentile) : '' }
+  }
+  const found = p.ids.map(id => audits[id]).filter(a => a && typeof a.score === 'number' && !SKIP_MODES.includes(a.scoreDisplayMode))
+  if (!found.length) return { st: 'na', note: 'Не удалось проверить на этой странице' }
+  const a = p.worst ? found.reduce((m, x) => x.score < m.score ? x : m) : found[0]
+  return { st: level(a.score), value: p.value ? (a.displayValue || '') : '' }
 }
 
 function renderReport(data, t){
   const lr = data.lighthouseResult
-  const audits = lr.audits || {}
-  const cards = CATS.map(([id, label]) => {
-    const c = lr.categories[id]
-    const v = c && typeof c.score === 'number' ? Math.round(c.score * 100) : null
-    return '<div class="ms-card"><div class="ms-val" style="color:' + (v === null ? 'var(--muted)' : scoreColor(v)) + '">' + (v === null ? '—' : v) + '</div><div class="ms-lbl">' + label + '</div></div>'
-  }).join('')
+  const res = POINTS.map(p => Object.assign({ p }, evalPoint(p, data)))
+  const bad = res.filter(r => r.st === 'bad'), warn = res.filter(r => r.st === 'warn'), ok = res.filter(r => r.st === 'ok')
 
-  const metrics = METRICS.map(([id, abbr, hint]) => {
-    const a = audits[id]
-    if (!a || !a.displayValue) return ''
-    return '<div class="mt"><span class="mt-dot" style="background:' + auditColor(typeof a.score === 'number' ? a.score : 0) + '"></span><b>' + abbr + '</b> ' + esc(a.displayValue) + ' <span class="mt-hint">' + hint + '</span></div>'
-  }).join('')
-
-  let field = ''
-  const le = data.loadingExperience
-  const fm = le && le.metrics
-  if (fm && (fm.LARGEST_CONTENTFUL_PAINT_MS || fm.INTERACTION_TO_NEXT_PAINT || fm.CUMULATIVE_LAYOUT_SHIFT_SCORE)) {
-    const parts = []
-    const L = fm.LARGEST_CONTENTFUL_PAINT_MS, I = fm.INTERACTION_TO_NEXT_PAINT, C = fm.CUMULATIVE_LAYOUT_SHIFT_SCORE
-    if (L) parts.push('<span style="color:' + fieldColor(L.category) + '">LCP ' + sec(L.percentile) + '</span>')
-    if (I) parts.push('<span style="color:' + fieldColor(I.category) + '">INP ' + Math.round(I.percentile) + ' мс</span>')
-    if (C) parts.push('<span style="color:' + fieldColor(C.category) + '">CLS ' + (C.percentile / 100).toFixed(2).replace('.', ',') + '</span>')
-    field = '<div class="field">👥 Реальные посетители в Chrome за 28 дней' + (le.origin_fallback ? ' (по всему сайту)' : '') + ': ' + parts.join(' · ') + '</div>'
+  const lcp = lr.audits && lr.audits['largest-contentful-paint']
+  const ms = lcp && typeof lcp.numericValue === 'number' ? lcp.numericValue : null
+  let verdict, sub
+  if (ms === null) {
+    verdict = 'Проверили ' + esc(t.display)
+    sub = ''
+  } else {
+    verdict = 'Главный экран на телефоне открывается за ' + sec(ms)
+    sub = ms <= 2500 ? 'Это быстро. Посетители видят ваше предложение почти сразу.'
+      : ms <= 4000 ? 'Медленнее, чем хотелось бы. Часть посетителей с телефона уходит, не дождавшись.'
+      : 'Это медленно. Заметная часть посетителей с телефона уходит раньше, чем увидит ваше предложение.'
   }
 
-  const seoFails = failing(lr, 'seo', 1)
-  const perfFails = failing(lr, 'performance', 0.9).slice(0, 5)
-  const others = failing(lr, 'accessibility', 1).length + failing(lr, 'best-practices', 1).length
-  const finalUrl = lr.finalDisplayedUrl || lr.finalUrl || ''
+  const counts = (bad.length ? '<span class="count bad">' + bad.length + ' ' + plural(bad.length, 'серьёзная проблема', 'серьёзные проблемы', 'серьёзных проблем') + '</span>' : '') +
+    (warn.length ? '<span class="count warn">' + warn.length + ' стоит поправить</span>' : '') +
+    '<span class="count ok">' + ok.length + ' в порядке</span>'
 
-  return '<h2 class="res-title">📊 ' + esc(t.display) + ' — мобильная версия</h2>' +
-    (finalUrl && finalUrl !== t.url ? '<div class="res-sub">Проверена страница: ' + esc(finalUrl) + '</div>' : '') +
-    '<div class="mini-scores">' + cards + '</div>' +
-    (metrics ? '<div class="metrics">' + metrics + '</div>' : '') +
-    field +
-    '<h3 class="res-h">🔎 SEO: ' + (seoFails.length ? 'что исправить' : 'базовые проверки пройдены') + '</h3>' +
-    (seoFails.length
-      ? '<ul class="res-list">' + seoFails.map(x => itemHtml(x, true)).join('') + '</ul>'
-      : '<p class="res-ok">По базовым SEO-проверкам Google ошибок на этой странице нет. Индексацию в Яндексе, дубли и структуру сайта эта проверка не смотрит.</p>') +
-    (perfFails.length ? '<h3 class="res-h">⚡ Что тормозит загрузку</h3><ul class="res-list">' + perfFails.map(x => itemHtml(x, false)).join('') + '</ul>' : '') +
-    (others ? '<p class="res-more">Ещё ' + others + ' ' + plural(others, 'замечание', 'замечания', 'замечаний') + ' по доступности и лучшим практикам — разберу в полном аудите.</p>' : '') +
-    ctaHtml()
+  const byPrio = (x, y) => x.p.prio - y.p.prio
+  // Сверху то, что сильнее всего бьёт по заявкам: закрытый от поиска сайт важнее тяжёлых картинок
+  const top = bad.slice().sort(byPrio).concat(warn.slice().sort(byPrio)).slice(0, 3)
+  const topHtml = top.length
+    ? '<h3 class="res-h">Что исправить первым</h3><ol class="top3">' + top.map(r =>
+        '<li class="' + r.st + '"><b>' + esc(r.p.title) + (r.value ? ' · ' + esc(r.value) : '') + '</b><span>' + esc(r.p.bad) + '</span></li>').join('') + '</ol>'
+    : '<p class="res-verdict-sub"><b>На главной странице серьёзных проблем нет.</b> Остальные страницы, индексацию в Яндексе и путь клиента до заявки эта проверка не смотрит.</p>'
+
+  const list = '<h3 class="res-h">Все 14 пунктов</h3><ul class="points">' + res.map(r =>
+    '<li><span class="dot ' + r.st + '" aria-label="' + ({ ok: 'в порядке', warn: 'стоит поправить', bad: 'проблема', na: 'нет данных' })[r.st] + '"></span><div><div class="p-t">' + esc(r.p.title) + '</div>' +
+    (r.st === 'bad' || r.st === 'warn' ? '<div class="p-d">' + esc(r.p.bad) + '</div>' : r.st === 'na' ? '<div class="p-d">' + esc(r.note) + '</div>' : '') +
+    '</div><span class="p-v">' + esc(r.value || '') + '</span></li>').join('') + '</ul>'
+
+  const finalUrl = lr.finalDisplayedUrl || lr.finalUrl || t.url
+  return '<div class="res-in">' +
+    '<div class="res-site">' + esc(finalUrl) + ' · мобильная версия</div>' +
+    '<div class="res-verdict">' + verdict + '</div>' +
+    (sub ? '<p class="res-verdict-sub">' + sub + '</p>' : '') +
+    '<div class="counts">' + counts + '</div>' +
+    topHtml + list +
+    '<div class="res-cta"><p>Это проверка одной страницы. Полный аудит за 8 900 ₽ проверит весь сайт и скажет, в каком порядке чинить.</p>' +
+    '<a class="btn btn-primary" href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать аудит</a></div>' +
+    '</div>'
 }
 
 function lhCode(msg){
@@ -1035,97 +658,79 @@ function renderError(err, t){
   if (err.kind === 'timeout') {
     text = 'Google слишком долго проверял сайт. Так бывает с медленными сайтами или когда сервис загружен. Попробуйте ещё раз.'
   } else if (err.kind === 'network') {
-    text = 'Не удалось связаться с Google PageSpeed Insights. Проверьте интернет и попробуйте ещё раз через минуту.'
+    text = 'Не удалось связаться с сервисом проверки. Проверьте интернет и попробуйте ещё раз через минуту.'
   } else if (err.status === 429) {
-    text = 'У Google сейчас закончился бесплатный лимит проверок. Попробуйте позже или напишите мне — проверю сайт вручную.'
+    text = 'Сервис проверки сейчас перегружен. Попробуйте через несколько минут или напишите нам, проверим вручную.'
   } else {
     const code = lhCode(err.message)
     if (/DOCUMENT_REQUEST|DNS_FAILURE|INVALID_URL|NOT_HTML|PROTOCOL_TIMEOUT|CHROME_INTERSTITIAL/.test(code)) {
-      text = 'Google не смог открыть ' + esc(t.display) + '. Проверьте адрес: сайт должен открываться из интернета без пароля.'
+      text = 'Не получилось открыть ' + esc(t.display) + '. Проверьте адрес: сайт должен открываться из интернета без пароля.'
     } else if (/NO_FCP|NO_LCP|PAGE_HUNG|NO_SPEEDLINE/.test(code)) {
-      text = 'Страница открылась, но Google не дождался, пока она отрисуется. Так бывает, когда контент появляется только после долгой загрузки скриптов.'
+      text = 'Страница открылась, но так и не отрисовалась до конца. Так бывает, когда содержимое появляется только после долгой загрузки скриптов. Это само по себе повод разобраться.'
     } else {
-      text = 'Google вернул ошибку' + (code ? ' <code>' + esc(code) + '</code>' : (err.status ? ' ' + esc(err.status) : '')) + '. Попробуйте ещё раз.'
+      text = 'Сервис вернул ошибку' + (code ? ' ' + esc(code) : (err.status ? ' ' + esc(err.status) : '')) + '. Попробуйте ещё раз.'
     }
   }
-  return '<div class="mini-error"><b>⚠️ Проверка не удалась</b><p>' + text + '</p>' +
-    '<button type="button" class="link-btn js-demo">Показать пример отчёта</button></div>' +
-    '<div class="cta">Могу проверить сайт вручную: <a href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">' + esc(CONFIG.ORDER_LABEL) + ' →</a></div>'
+  return '<div class="res-in err"><b>Проверка не удалась</b><p>' + text + '</p>' +
+    '<p><button type="button" class="link-btn js-demo">Показать пример отчёта</button> или <a href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">написать нам, проверим вручную</a></p></div>'
 }
 
 // ===== Пример отчёта =====
-// Показывает, как выглядит результат, на тестовом сайте example.com (домен зарезервирован для примеров).
-// Это не проверка сайта посетителя: над отчётом всегда стоит пометка «пример».
+// Тестовый сайт example.com: над отчётом всегда стоит пометка «пример».
 const SAMPLE = {
-  loadingExperience: { origin_fallback: true, metrics: {
-    LARGEST_CONTENTFUL_PAINT_MS: { percentile: 3200, category: 'AVERAGE' },
-    INTERACTION_TO_NEXT_PAINT: { percentile: 190, category: 'FAST' },
-    CUMULATIVE_LAYOUT_SHIFT_SCORE: { percentile: 4, category: 'FAST' }
-  } },
+  loadingExperience: { overall_category: 'AVERAGE', metrics: { LARGEST_CONTENTFUL_PAINT_MS: { percentile: 3200, category: 'AVERAGE' } } },
   lighthouseResult: {
     finalDisplayedUrl: 'https://example.com/',
-    categories: {
-      performance: { score: 0.54, auditRefs: [
-        { id: 'first-contentful-paint', weight: 10, group: 'metrics' },
-        { id: 'largest-contentful-paint', weight: 25, group: 'metrics' },
-        { id: 'total-blocking-time', weight: 30, group: 'metrics' },
-        { id: 'cumulative-layout-shift', weight: 25, group: 'metrics' },
-        { id: 'render-blocking-insight', weight: 0, group: 'insights' },
-        { id: 'image-delivery-insight', weight: 0, group: 'insights' },
-        { id: 'unused-javascript', weight: 0, group: 'diagnostics' }
-      ] },
-      seo: { score: 0.83, auditRefs: [
-        { id: 'document-title', weight: 1 }, { id: 'meta-description', weight: 1 },
-        { id: 'link-text', weight: 1 }, { id: 'is-crawlable', weight: 4 }
-      ] },
-      accessibility: { score: 0.88, auditRefs: [{ id: 'color-contrast', weight: 7 }] },
-      'best-practices': { score: 0.96, auditRefs: [{ id: 'errors-in-console', weight: 1 }] }
-    },
+    categories: {},
     audits: {
+      'largest-contentful-paint': { score: 0.22, numericValue: 5100, scoreDisplayMode: 'numeric', displayValue: '5,1 с' },
       'first-contentful-paint': { score: 0.45, scoreDisplayMode: 'numeric', displayValue: '2,9 с' },
-      'largest-contentful-paint': { score: 0.22, scoreDisplayMode: 'numeric', displayValue: '5,1 с' },
       'total-blocking-time': { score: 0.7, scoreDisplayMode: 'numeric', displayValue: '380 мс' },
       'cumulative-layout-shift': { score: 0.98, scoreDisplayMode: 'numeric', displayValue: '0,04' },
-      'render-blocking-insight': { title: 'Запросы, которые блокируют отрисовку', score: 0, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 900 мс' },
-      'image-delivery-insight': { title: 'Изображения можно сжать и уменьшить', score: 0.5, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 640 КиБ' },
-      'unused-javascript': { title: 'Неиспользуемый код JavaScript', score: 0, scoreDisplayMode: 'metricSavings', displayValue: 'Потенциальная экономия: 210 КиБ' },
-      'document-title': { title: 'У страницы есть заголовок `<title>`', score: 1, scoreDisplayMode: 'binary' },
-      'meta-description': { title: 'Нет метаописания (meta description)', description: 'Метаописание часто показывается под заголовком в выдаче и влияет на то, кликнут ли по ссылке. [Подробнее](https://developer.chrome.com/docs/lighthouse/seo/meta-description/)', score: 0, scoreDisplayMode: 'binary' },
-      'link-text': { title: 'У ссылок неинформативный текст', description: 'Тексты вроде «Подробнее» или «Тут» не объясняют поисковику, куда ведёт ссылка. [Подробнее](https://developer.chrome.com/docs/lighthouse/seo/link-text/)', score: 0, scoreDisplayMode: 'binary', displayValue: '4 ссылки' },
-      'is-crawlable': { title: 'Страница открыта для индексации', score: 1, scoreDisplayMode: 'binary' },
-      'color-contrast': { title: 'Недостаточный контраст текста', score: 0, scoreDisplayMode: 'binary' },
-      'errors-in-console': { title: 'В консоли браузера есть ошибки', score: 0, scoreDisplayMode: 'binary' }
+      'image-delivery-insight': { score: 0, scoreDisplayMode: 'metricSavings' },
+      'viewport': { score: 1, scoreDisplayMode: 'binary' },
+      'is-on-https': { score: 1, scoreDisplayMode: 'binary' },
+      'is-crawlable': { score: 1, scoreDisplayMode: 'binary' },
+      'robots-txt': { score: 1, scoreDisplayMode: 'binary' },
+      'document-title': { score: 1, scoreDisplayMode: 'binary' },
+      'meta-description': { score: 0, scoreDisplayMode: 'binary' },
+      'canonical': { score: 1, scoreDisplayMode: 'binary' },
+      'image-alt': { score: 0, scoreDisplayMode: 'binary' },
+      'link-text': { score: 1, scoreDisplayMode: 'binary' }
     }
   }
 }
 
+let running = false
+function showResult(html){
+  const out = $('#result')
+  out.className = 'result show'
+  out.innerHTML = html
+  return out
+}
 function showDemo(){
   if (running) return
-  const out = $('#miniResult')
-  out.className = 'mini-result show'
-  out.innerHTML = '<div class="demo-banner">🧪 <b>Пример отчёта</b> для тестового сайта example.com. Так выглядит результат проверки; цифры не относятся к вашему сайту.</div>' +
-    renderReport(SAMPLE, { display: 'example.com', url: 'https://example.com/' })
-  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  const out = showResult('<div class="demo-banner"><b>Пример</b> для тестового сайта example.com. Так выглядит результат, цифры не относятся к вашему сайту.</div>' +
+    renderReport(SAMPLE, { display: 'example.com', url: 'https://example.com/' }))
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 document.addEventListener('click', e => { if (e.target.closest('.js-demo')) showDemo() })
 
-let running = false
 async function runCheck(e){
   if (e) e.preventDefault()
   if (running) return
-  const input = $('#domainInput'), out = $('#miniResult'), btn = $('#auditBtn')
+  const input = $('#siteInput'), btn = $('#checkBtn')
   const t = normalizeTarget(input.value)
-  out.className = 'mini-result show'
   if (!t) {
-    out.innerHTML = '<div class="mini-error"><b>Введите адрес сайта</b><p>Например, <b>example.ru</b> или <b>https://example.ru/</b>.</p></div>'
+    showResult('<div class="res-in err"><b>Введите адрес сайта</b><p>Например, mysite.ru или https://mysite.ru/</p></div>')
     input.focus()
     return
   }
   running = true
   btn.disabled = true
-  btn.textContent = '⏳ Проверяю…'
+  btn.textContent = 'Проверяем…'
   const started = Date.now()
-  out.innerHTML = '<div class="mini-loading"><div class="spinner"></div><span>Google проверяет ' + esc(t.display) + '. Обычно это 20–40 секунд <span id="elapsed"></span></span></div>'
+  showResult('<div class="res-in"><div class="loading"><div class="spinner"></div><span>Проверяем ' + esc(t.display) + '. Обычно это 20–40 секунд <span id="elapsed"></span></span></div></div>')
   const tick = setInterval(() => { const el = $('#elapsed'); if (el) el.textContent = '· ' + Math.round((Date.now() - started) / 1000) + ' с' }, 1000)
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS)
@@ -1139,19 +744,19 @@ async function runCheck(e){
     const lr = data && data.lighthouseResult
     const rt = lr && lr.runtimeError
     if (rt && rt.code && rt.code !== 'NO_ERROR') throw { kind: 'api', status: 200, message: rt.code + ' ' + (rt.message || '') }
-    if (!lr || !lr.categories) throw { kind: 'api', status: 200, message: '' }
-    out.innerHTML = renderReport(data, t)
+    if (!lr || !lr.audits) throw { kind: 'api', status: 200, message: '' }
+    showResult(renderReport(data, t))
   } catch (err) {
-    out.innerHTML = renderError(err && err.kind ? err : { kind: 'api', message: String(err) }, t)
+    showResult(renderError(err && err.kind ? err : { kind: 'api', message: String(err) }, t))
   } finally {
     clearTimeout(timer)
     clearInterval(tick)
     running = false
     btn.disabled = false
-    btn.textContent = '🔍 Проверить сайт'
+    btn.textContent = 'Проверить бесплатно'
   }
 }
-$('#auditForm').addEventListener('submit', runCheck)
+$('#checkForm').addEventListener('submit', runCheck)
 </script>
 </body>
 </html>
