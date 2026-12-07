@@ -11,216 +11,215 @@
 <meta property="og:title" content="Рентген сайта — сколько заявок теряет ваш сайт">
 <meta property="og:description" content="Проверьте сайт бесплатно за минуту и узнайте, что исправить первым.">
 <meta property="og:url" content="https://pavelkostyukov.github.io/rentgen/">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2b4cff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4cff'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+/*
+VOICE: уверенно и по делу, как хороший врач: коротко, без терминов
+IDEA: рентгеновский снимок сайта — тёмный экран диагностики с результатом
+PICTURE: на первом экране «снимок» с кольцом скорости и светофором проблем
+COLOUR/TYPE: белый фон, кобальт #2b4cff, графитовый экран; Manrope 800 + Inter
+LAYOUT: 4 плотных блока: проверка, что смотрим + калькулятор, цены, вопросы
+*/
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 :root{
-  --bg:#ffffff;--soft:#f6f7f9;--line:#e5e7eb;--ink:#111827;--text:#374151;--muted:#6b7280;
-  --accent:#1d4ed8;--accent-h:#1e40af;--accent-soft:#eff4ff;
-  --ok:#16a34a;--ok-soft:#ecfdf3;--warn:#d97706;--warn-soft:#fffbeb;--bad:#dc2626;--bad-soft:#fef2f2;
-  --r:14px;
+  --bg:#fff;--tint:#f4f6ff;--line:#e6e8f0;--ink:#0b1220;--text:#3b4256;--muted:#6b7286;
+  --accent:#2b4cff;--accent-h:#1d38d9;--accent-soft:#eef1ff;--screen:#111827;
+  --ok:#16a34a;--ok-soft:#eafbf0;--warn:#e08a00;--warn-soft:#fff7e6;--bad:#e5383b;--bad-soft:#fdeeee;
+  --h:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
 }
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent)}
-h1,h2,h3{color:var(--ink);line-height:1.2;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--h);color:var(--ink);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 button,input{font:inherit}
-:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-.sec-soft{background:var(--soft)}
-.eyebrow{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.h2{font-size:34px;font-weight:800;margin-bottom:12px}
-.lead{font-size:18px;color:var(--muted);max-width:640px}
-.sec-head{margin-bottom:36px}
+:focus-visible{outline:3px solid #9fb0ff;outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.band{padding:48px 0}
+.h2{font-size:28px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:22px}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-h)}
 .btn-primary:disabled{opacity:.6;cursor:wait}
 .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--ink)}
+.btn-white{background:#fff;color:var(--accent)}
+.btn-white:hover{background:#eef1ff}
 .link-btn{background:none;border:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
-.brand svg{flex-shrink:0}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{color:var(--text);text-decoration:none;font-size:15px}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font:800 17px var(--h);color:var(--ink);text-decoration:none}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{color:var(--text);text-decoration:none;font-size:14px}
 .nav a:hover{color:var(--ink)}
-.nav .btn{padding:10px 16px;font-size:15px;color:#fff}
+.nav .btn{padding:8px 14px;font-size:14px;color:#fff}
 
 /* hero */
-.hero{padding:80px 0 64px}
-.hero h1{font-size:52px;font-weight:800;max-width:780px;margin-bottom:18px}
-.hero .lead{font-size:20px;margin-bottom:32px}
-.check{display:flex;gap:10px;max-width:640px}
-.check input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;color:var(--ink);background:#fff;outline:none}
-.check input:focus{border-color:var(--accent)}
-.check-note{font-size:14px;color:var(--muted);margin-top:12px}
-.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-size:15px;color:var(--text);list-style:none}
-.trust li{display:flex;align-items:center;gap:8px}
-.trust li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero{background:var(--tint);background-image:linear-gradient(rgba(43,76,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,76,255,.05) 1px,transparent 1px);background-size:32px 32px;padding:44px 0 48px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text);margin-bottom:16px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.hero h1{font-size:46px;font-weight:800;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:17px;color:var(--text);max-width:520px;margin-bottom:22px}
+.check{display:flex;gap:8px;max-width:540px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(11,18,32,.06)}
+.check input{flex:1;border:none;border-radius:10px;padding:10px 12px;font-size:16px;color:var(--ink);background:transparent;outline:none}
+.check-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* screen mock */
+.screen{background:var(--screen);border-radius:20px;padding:22px;color:#cbd2e1;box-shadow:0 30px 60px rgba(11,18,32,.25);position:relative;overflow:hidden}
+.screen::before{content:'';position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;background:radial-gradient(circle,rgba(43,76,255,.35),transparent 65%)}
+.scr-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8a93a8;margin-bottom:16px;position:relative}
+.scr-tag{background:rgba(255,255,255,.08);border-radius:999px;padding:3px 10px}
+.scr-main{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-bottom:16px;position:relative}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{position:absolute;inset:0}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 26px var(--h);color:#fff}
+.scr-main h3{color:#fff;font-size:18px;margin-bottom:4px}
+.scr-main p{font-size:13px;color:#9aa3b8}
+.scr-rows{list-style:none;display:grid;gap:8px;position:relative}
+.scr-rows li{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:9px 12px;font-size:13px}
+.scr-rows i{width:10px;height:10px;border-radius:50%}
+.scr-rows span{color:#e6e9f2}
+.scr-rows small{color:#8a93a8;font-size:12px}
 
 /* result */
-.result{display:none;margin-top:32px;max-width:860px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 10px 30px rgba(17,24,39,.06);overflow:hidden}
+.result{display:none;margin-top:28px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(11,18,32,.06);overflow:hidden;scroll-margin-top:72px}
 .result.show{display:block}
-.result{scroll-margin-top:80px}
-.res-in{padding:28px}
+.res-in{padding:24px}
 .loading{display:flex;align-items:center;gap:12px;color:var(--muted)}
 .spinner{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.demo-banner{background:var(--warn-soft);color:#92400e;padding:12px 28px;font-size:14px;border-bottom:1px solid #fde68a}
-.res-site{font-size:14px;color:var(--muted);margin-bottom:6px;word-break:break-all}
-.res-verdict{font-size:26px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.25}
-.res-verdict-sub{color:var(--text);margin-bottom:20px}
-.counts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.count{border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.demo-banner{background:var(--warn-soft);color:#8a5300;padding:10px 24px;font-size:13px;border-bottom:1px solid #fde3a7}
+.res-site{font-size:13px;color:var(--muted);margin-bottom:4px;word-break:break-all}
+.res-verdict{font:800 22px/1.25 var(--h);color:var(--ink);margin-bottom:6px}
+.res-verdict-sub{margin-bottom:14px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.count{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .count.bad{background:var(--bad-soft);color:var(--bad)}
 .count.warn{background:var(--warn-soft);color:var(--warn)}
 .count.ok{background:var(--ok-soft);color:var(--ok)}
-.res-h{font-size:18px;font-weight:700;margin:8px 0 12px}
-.top3{display:grid;gap:10px;margin-bottom:28px;list-style:none}
-.top3 li{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:12px 16px}
+.res-h{font-size:16px;font-weight:700;margin:4px 0 10px}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;list-style:none}
+.top3 li{border-top:3px solid var(--bad);background:var(--bad-soft);border-radius:10px;padding:12px 14px;font-size:14px}
 .top3 li.warn{border-color:var(--warn);background:var(--warn-soft)}
-.top3 b{color:var(--ink);display:block}
-.top3 span{font-size:15px}
-.points{list-style:none;border-top:1px solid var(--line)}
-.points li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
-.dot{width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--line)}
+.top3 b{color:var(--ink);display:block;margin-bottom:2px}
+.points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.points li{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--line)}
 .dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
-.p-t{color:var(--ink);font-weight:600}
-.p-d{font-size:14px;color:var(--muted)}
-.p-v{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:2px}
-.res-cta{margin-top:24px;padding:20px;border-radius:12px;background:var(--accent-soft);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.res-cta p{max-width:520px;color:var(--ink)}
-.err b{color:var(--ink);font-size:18px}
-.err p{margin:6px 0 12px}
+.p-t{color:var(--ink);font-weight:600;font-size:14px}
+.p-d{font-size:13px;color:var(--muted)}
+.p-v{font-size:13px;color:var(--muted);white-space:nowrap;padding-top:1px}
+.res-cta{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.res-cta p{max-width:560px;color:var(--ink)}
+.err b{color:var(--ink);font-size:17px}
+.err p{margin:6px 0 8px}
 
-/* pain */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.card h3{font-size:18px;margin-bottom:8px}
-.card p{font-size:15px}
-.num{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px}
-
-/* 14 */
-.list14{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;list-style:none;counter-reset:p}
-.list14 li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
-.list14 li::before{content:counter(p);font-weight:700;color:var(--muted);font-size:15px}
-.list14 b{color:var(--ink);display:block;font-weight:600}
-.list14 span{font-size:15px;color:var(--muted)}
-
-/* calc */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-.calc>*,.sample>*{min-width:0}
-.calc-form{display:grid;gap:18px}
-.field label{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
-.field small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.field input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:17px;color:var(--ink);background:#fff;outline:none}
+/* what + calc */
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.group h3{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px;font-family:inherit;letter-spacing:0}
+.chips{list-style:none;display:grid;gap:6px}
+.chips li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--ink);background:#fff}
+.chips li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;opacity:.75}
+.calc{background:var(--ink);color:#cbd2e1;border-radius:18px;padding:22px}
+.calc h3{color:#fff;font-size:20px;margin-bottom:4px}
+.calc .note{font-size:13px;color:#8a93a8;margin-bottom:16px}
+.calc-form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.field label{display:block;font-size:12px;color:#9aa3b8;margin-bottom:5px;line-height:1.3;min-height:31px}
+.field input{width:100%;border:1px solid #2a3245;border-radius:10px;padding:10px 12px;font-size:16px;color:#fff;background:#1a2233;outline:none}
 .field input:focus{border-color:var(--accent)}
-.calc-out{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.calc-now{color:var(--muted);margin-bottom:4px}
-.calc-big{font-size:34px;font-weight:800;color:var(--ink);line-height:1.15}
-.calc-rows{margin:22px 0 14px;display:grid;gap:10px}
-.calc-row{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:var(--ok-soft)}
-.calc-row b{color:var(--ok);white-space:nowrap}
-.calc-note{font-size:13px;color:var(--muted)}
+.calc-now{font-size:13px;color:#9aa3b8}
+.calc-big{font:800 30px/1.15 var(--h);color:#fff;margin:2px 0}
+.calc-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.calc-row{background:rgba(22,163,74,.14);border-radius:10px;padding:10px 12px;font-size:12px;color:#9aa3b8}
+.calc-row b{display:block;color:#4ade80;font-size:15px;margin-top:2px}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
-.plan.main{border:2px solid var(--accent);box-shadow:0 14px 40px rgba(29,78,216,.12)}
-.badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px}
-.plan h3{font-size:22px;margin-bottom:6px}
-.plan .for{color:var(--muted);font-size:15px;min-height:48px}
-.price{font-size:36px;font-weight:800;color:var(--ink);margin:18px 0 2px;letter-spacing:-.02em}
-.term{color:var(--muted);font-size:14px;margin-bottom:18px}
-.plan ul{list-style:none;display:grid;gap:10px;margin-bottom:24px;flex:1}
-.plan li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+.tint{background:var(--tint)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.plan h3{font-size:19px;margin-bottom:2px}
+.plan .for{color:var(--muted);font-size:14px}
+.price{font:800 32px var(--h);color:var(--ink);margin:14px 0 0;letter-spacing:-.02em;white-space:nowrap}
+.term{color:var(--muted);font-size:13px;margin-bottom:14px}
+.plan ul{list-style:none;display:grid;gap:6px;margin-bottom:18px;flex:1;align-content:start}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:14px}
 .plan li::before{content:'✓';color:var(--ok);font-weight:700}
 .plan .btn{width:100%}
-.plans-note{margin-top:20px;font-size:14px;color:var(--muted)}
+.plan.main{background:var(--accent);border-color:var(--accent);color:#dfe5ff;box-shadow:0 18px 40px rgba(43,76,255,.3);position:relative}
+.plan.main h3,.plan.main .price{color:#fff}
+.plan.main .for,.plan.main .term{color:#c3cdff}
+.plan.main li::before{color:#a7f3c4}
+.badge{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.extra{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.extra h3{font-size:16px}
+.extra b{font:800 18px var(--h);color:var(--ink);white-space:nowrap}
+.extra p{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.extra a{grid-column:1/-1;font-weight:600;font-size:14px;text-decoration:none}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:10px;font-size:14px}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--accent)}
+.steps b{display:block;color:var(--ink)}
+.steps span{color:var(--muted);font-size:13px}
+.honest{margin-top:20px;font-size:13px;color:var(--muted)}
 
-/* sample */
-.sample{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
-.sample ul{list-style:none;display:grid;gap:12px;margin:20px 0 24px}
-.sample li{display:grid;grid-template-columns:20px 1fr;gap:8px}
-.sample li::before{content:'✓';color:var(--ok);font-weight:700}
-.paper{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(17,24,39,.08);padding:24px;font-size:14px;position:relative}
-.paper-tag{position:absolute;top:14px;right:14px;background:var(--warn-soft);color:#92400e;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-.paper h4{color:var(--ink);font-size:17px;margin-bottom:4px}
-.paper .p-sub{color:var(--muted);margin-bottom:14px;font-size:13px}
-.tbl{width:100%;border-collapse:collapse}
-.tbl th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
-.tbl td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
-.tbl td:first-child{color:var(--ink);font-weight:600}
-.lvl{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.lvl.e{background:var(--ok-soft);color:var(--ok)}.lvl.m{background:var(--warn-soft);color:var(--warn)}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
-.steps li{border-top:3px solid var(--accent);padding-top:16px}
-.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-.steps span{font-size:15px}
-.steps em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:8px}
-
-/* extras */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.extra{display:flex;flex-direction:column}
-.extra .price{font-size:26px;margin:14px 0 14px}
-.extra p{flex:1;margin-bottom:18px}
-.extra .btn{align-self:flex-start}
-
-/* faq */
-.faq{max-width:780px}
-.faq details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+/* faq + cta */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';color:var(--muted);font-weight:400;font-size:24px;line-height:1}
+.faq summary::after{content:'+';color:var(--muted);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:'−'}
-.faq p{margin-top:10px}
+.faq p{margin-top:8px;font-size:14px}
+.cta{margin-top:36px;background:var(--accent);border-radius:20px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#dfe5ff}
+.cta h2{color:#fff;font-size:26px;margin-bottom:4px}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.cta .btn-line:hover{border-color:#fff}
+.ftr{padding:20px 0;font-size:13px;color:var(--muted)}
+.ftr .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* final */
-.final{background:var(--ink);color:#d1d5db;text-align:center}
-.final h2{color:#fff;font-size:36px;margin-bottom:12px}
-.final p{max-width:560px;margin:0 auto 28px;font-size:18px}
-.final .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.final .btn-ghost{background:transparent;color:#fff;border-color:#4b5563}
-.final .btn-ghost:hover{border-color:#fff}
-.ftr{background:var(--ink);color:#9ca3af;font-size:14px;border-top:1px solid #1f2937;padding:24px 0}
-.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ftr a{color:#d1d5db}
-
-@media (max-width:900px){
-  .grid4,.steps{grid-template-columns:repeat(2,1fr)}
-  .plans,.calc,.sample,.grid2{grid-template-columns:1fr}
-  .list14{grid-template-columns:1fr}
-  .plan .for{min-height:0}
+@media (max-width:960px){
+  .hero-grid,.two{grid-template-columns:1fr;gap:28px}
+  .plans{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.btn){display:none}
+  .top3{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  section{padding:52px 0}
-  .wrap{padding:0 18px}
-  .hero{padding:48px 0 44px}
-  .hero h1{font-size:34px}
-  .hero .lead{font-size:17px}
-  .h2{font-size:27px}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .band{padding:36px 0}
+  .hero{padding:28px 0 32px}
+  .hero h1{font-size:32px}
+  .hero .lead{font-size:16px}
+  .h2{font-size:24px}
   .check{flex-direction:column}
-  .grid4,.steps{grid-template-columns:1fr}
-  .res-in{padding:20px}
-  .demo-banner{padding:12px 20px}
-  .res-verdict{font-size:22px}
-  .points li{grid-template-columns:20px 1fr}
+  .check .btn{width:100%}
+  .screen{padding:16px}
+  .scr-main{grid-template-columns:90px 1fr;gap:14px}
+  .ring{width:90px;height:90px}
+  .ring b{font-size:20px}
+  .groups,.extras,.faq,.points{grid-template-columns:1fr}
+  .calc-form{grid-template-columns:1fr}
+  .field label{min-height:0}
+  .steps{grid-template-columns:1fr}
+  .res-in{padding:18px}
+  .demo-banner{padding:10px 18px}
+  .cta{padding:22px}
+  .points li{grid-template-columns:16px 1fr}
   .p-v{grid-column:2}
-  .calc-big{font-size:28px}
-  .final h2{font-size:28px}
-  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
 }
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -228,12 +227,11 @@ section{padding:72px 0}
 <header class="hdr">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Рентген сайта — наверх">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2b4cff"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
       Рентген сайта
     </a>
     <nav class="nav" aria-label="Разделы">
       <a href="#what">Что проверяем</a>
-      <a href="#calc">Калькулятор</a>
       <a href="#prices">Цены</a>
       <a href="#faq">Вопросы</a>
       <a class="btn btn-primary js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать</a>
@@ -245,233 +243,128 @@ section{padding:72px 0}
 
 <section class="hero">
   <div class="wrap">
-    <h1>Сколько заявок теряет ваш сайт?</h1>
-    <p class="lead">Проверьте бесплатно за минуту. Покажем, из-за чего клиенты уходят к конкурентам, и скажем, что исправить в первую очередь.</p>
-    <form class="check" id="checkForm" novalidate>
-      <input id="siteInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Адрес сайта, например mysite.ru" aria-label="Адрес вашего сайта">
-      <button class="btn btn-primary" id="checkBtn" type="submit">Проверить бесплатно</button>
-    </form>
-    <p class="check-note">Без регистрации. Проверяем главную страницу так, как её видят Google и посетители с телефона. <button type="button" class="link-btn js-demo">Посмотреть пример</button></p>
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i>Бесплатно · 60 секунд · без регистрации</span>
+        <h1>Сколько заявок <em>теряет</em> ваш сайт?</h1>
+        <p class="lead">Сделаем «рентген» сайта и покажем, из-за чего клиенты уходят к конкурентам и что исправить первым.</p>
+        <form class="check" id="checkForm" novalidate>
+          <input id="siteInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="mysite.ru" aria-label="Адрес вашего сайта">
+          <button class="btn btn-primary" id="checkBtn" type="submit">Проверить бесплатно</button>
+        </form>
+        <p class="check-note">Проверяем главную страницу глазами Google и посетителя с телефона. <button type="button" class="link-btn js-demo">Пример отчёта</button></p>
+      </div>
+      <div class="screen" aria-label="Пример результата проверки">
+        <div class="scr-top"><span>mysite.ru · телефон</span><span class="scr-tag">пример</span></div>
+        <div class="scr-main">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#e5383b" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="90" transform="rotate(-90 60 60)"/></svg>
+            <b>5,1 с</b>
+          </div>
+          <div><h3>Главный экран грузится долго</h3><p>Часть посетителей уходит, не дождавшись предложения</p></div>
+        </div>
+        <ul class="scr-rows">
+          <li><i style="background:#e5383b"></i><span>Страницы услуг закрыты от Яндекса</span><small>серьёзно</small></li>
+          <li><i style="background:#e08a00"></i><span>Кнопка «Заказать» прыгает при загрузке</span><small>поправить</small></li>
+          <li><i style="background:#e08a00"></i><span>В поиске нет описания под ссылкой</span><small>поправить</small></li>
+          <li><i style="background:#16a34a"></i><span>Защищённое соединение</span><small>в порядке</small></li>
+        </ul>
+      </div>
+    </div>
     <div class="result" id="result" aria-live="polite"></div>
-    <ul class="trust">
-      <li>Результат за 60 секунд</li>
-      <li>Простым языком, без терминов</li>
-      <li>Не обещаем топ, показываем факты</li>
-    </ul>
   </div>
 </section>
 
-<section class="sec-soft">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Где утекают деньги</div>
-      <h2 class="h2">Сайт есть, а заявок мало</h2>
-      <p class="lead">Чаще всего дело не в дизайне и не в рекламе, а в нескольких незаметных проблемах.</p>
+<section class="band" id="what">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">14 пунктов проверки</h2>
+      <p class="sub">По каждому — зелёный, жёлтый или красный и одна фраза о том, чем это грозит бизнесу.</p>
+      <div class="groups">
+        <div class="group"><h3>Скорость и удобство</h3>
+          <ul class="chips"><li>Скорость главного экрана</li><li>Белый экран при загрузке</li><li>Подвисания кнопок</li><li>Прыгающие элементы</li><li>Тяжёлые картинки</li><li>Удобство на телефоне</li><li>Опыт реальных посетителей</li></ul>
+        </div>
+        <div class="group"><h3>Видимость в поиске</h3>
+          <ul class="chips"><li>Открыт ли сайт для поиска</li><li>Ошибки в robots.txt</li><li>Заголовок в выдаче</li><li>Описание в выдаче</li><li>Дубли страниц</li><li>Подписи картинок и ссылок</li><li>Защищённое соединение</li></ul>
+        </div>
+      </div>
     </div>
-    <div class="grid4">
-      <div class="card"><div class="num">01</div><h3>Долго открывается</h3><p>С телефона страница грузится 4–5 секунд. Часть людей закрывает её, так и не увидев ваше предложение.</p></div>
-      <div class="card"><div class="num">02</div><h3>Поиск не видит</h3><p>Важные страницы закрыты от Яндекса или выглядят в выдаче невнятно. Клиенты находят конкурентов.</p></div>
-      <div class="card"><div class="num">03</div><h3>Неудобно оставить заявку</h3><p>Кнопки прыгают, форма теряется на телефоне. Человек хотел купить, но не справился.</p></div>
-      <div class="card"><div class="num">04</div><h3>Нейросети советуют других</h3><p>Люди всё чаще спрашивают Алису и ChatGPT. Если о вас там нет ни слова, этот поток уходит мимо.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="what">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Бесплатная проверка</div>
-      <h2 class="h2">14 вещей, которые мы проверяем</h2>
-      <p class="lead">По каждому пункту вы увидите зелёный, жёлтый или красный цвет и одну фразу о том, чем это грозит бизнесу.</p>
-    </div>
-    <ol class="list14">
-      <li><div><b>Скорость главного экрана</b><span>Сколько секунд человек ждёт, пока увидит ваше предложение</span></div></li>
-      <li><div><b>Первое появление на экране</b><span>Не смотрит ли посетитель на белый экран</span></div></li>
-      <li><div><b>Подвисания при загрузке</b><span>Реагируют ли кнопки и меню сразу</span></div></li>
-      <li><div><b>Прыгающие кнопки</b><span>Не промахивается ли клиент мимо кнопки «Заказать»</span></div></li>
-      <li><div><b>Вес картинок</b><span>Не тормозят ли сайт тяжёлые фото</span></div></li>
-      <li><div><b>Удобство на телефоне</b><span>Не приходится ли увеличивать страницу пальцами</span></div></li>
-      <li><div><b>Защищённое соединение</b><span>Не пугает ли браузер посетителей предупреждением</span></div></li>
-      <li><div><b>Открыт ли сайт для поиска</b><span>Может ли Яндекс вообще показать страницу</span></div></li>
-      <li><div><b>Правила для поисковиков</b><span>Нет ли ошибок в robots.txt, из-за которых сайт выпадает из поиска</span></div></li>
-      <li><div><b>Заголовок в поиске</b><span>Понятно ли из выдачи, что вы предлагаете</span></div></li>
-      <li><div><b>Описание в поиске</b><span>Хочется ли кликнуть именно на вас</span></div></li>
-      <li><div><b>Дубли страниц</b><span>Не путается ли поисковик, какую страницу показывать</span></div></li>
-      <li><div><b>Подписи картинок и ссылок</b><span>Понимает ли поиск, о чём страница</span></div></li>
-      <li><div><b>Опыт реальных посетителей</b><span>Как сайт работал у людей за последние 28 дней</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec-soft" id="calc">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Калькулятор</div>
-      <h2 class="h2">Сколько денег может приносить сайт</h2>
-      <p class="lead">Подставьте свои цифры. Их можно посмотреть в Яндекс Метрике или прикинуть на глаз.</p>
-    </div>
-    <div class="calc">
+    <div class="calc" id="calc">
+      <h3>Сколько стоит каждая заявка</h3>
+      <p class="note">Подставьте свои цифры из Метрики или на глаз</p>
       <form class="calc-form" id="calcForm" onsubmit="return false">
         <div class="field"><label for="cVisits">Посетителей в месяц</label><input id="cVisits" type="number" inputmode="numeric" min="0" step="100" value="3000"></div>
-        <div class="field"><label for="cConv">Сколько из 100 посетителей оставляют заявку</label><input id="cConv" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2"><small>Обычно от 1 до 4</small></div>
-        <div class="field"><label for="cCheck">Сколько в среднем приносит одна заявка, ₽</label><input id="cCheck" type="number" inputmode="numeric" min="0" step="500" value="5000"><small>Средний чек с учётом тех, кто не купил</small></div>
+        <div class="field"><label for="cConv">Заявок из 100 посетителей</label><input id="cConv" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2"></div>
+        <div class="field"><label for="cCheck">Доход с заявки, ₽</label><input id="cCheck" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
       </form>
-      <div class="calc-out" aria-live="polite">
-        <div class="calc-now">Сейчас сайт приносит примерно</div>
-        <div class="calc-big" id="cNow">—</div>
-        <div class="calc-now" id="cLeads"></div>
-        <div class="calc-rows">
-          <div class="calc-row"><span>Если заявок станет на 10% больше</span><b id="c10">—</b></div>
-          <div class="calc-row"><span>Если заявок станет на 20% больше</span><b id="c20">—</b></div>
-        </div>
-        <p class="calc-note">Это расчёт по вашим цифрам, а не обещание результата. Он показывает, сколько стоит каждая потерянная заявка и есть ли смысл чинить сайт.</p>
+      <div class="calc-now">Сайт приносит сейчас</div>
+      <div class="calc-big" id="cNow">—</div>
+      <div class="calc-now" id="cLeads"></div>
+      <div class="calc-rows">
+        <div class="calc-row">+10% заявок<b id="c10">—</b></div>
+        <div class="calc-row">+20% заявок<b id="c20">—</b></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="prices">
+<section class="band tint" id="prices">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Цены</div>
-      <h2 class="h2">Три шага: найти, понять, исправить</h2>
-      <p class="lead">Начните с бесплатной проверки. Дальше решайте сами, нужно ли идти глубже.</p>
-    </div>
+    <h2 class="h2">Найти, понять, исправить</h2>
+    <p class="sub">Начните бесплатно. Дальше решайте сами, нужно ли идти глубже.</p>
     <div class="plans">
       <div class="plan">
         <h3>Экспресс-проверка</h3>
         <p class="for">Понять, есть ли проблема</p>
         <div class="price">0 ₽</div>
-        <div class="term">60 секунд, прямо на этой странице</div>
-        <ul>
-          <li>14 пунктов со светофором</li>
-          <li>Три главные проблемы сверху</li>
-          <li>Простые объяснения без терминов</li>
-        </ul>
+        <div class="term">60 секунд, на этой странице</div>
+        <ul><li>14 пунктов со светофором</li><li>Три главные проблемы сверху</li><li>Без терминов</li></ul>
         <a class="btn btn-ghost" href="#top" data-focus-check>Проверить сайт</a>
       </div>
       <div class="plan main">
-        <span class="badge">Чаще всего выбирают</span>
+        <span class="badge">Выбирают чаще</span>
         <h3>Полный аудит</h3>
         <p class="for">Для сайта, который «не приносит»</p>
         <div class="price">8 900 ₽</div>
-        <div class="term">Готово за 2–3 дня</div>
-        <ul>
-          <li>Проверяем весь сайт, а не одну страницу</li>
-          <li>Пять проблем, которые стоят вам денег больше всего</li>
-          <li>План на 3 месяца: что делать и в каком порядке</li>
-          <li>Инструкции под Tilda, WordPress, Битрикс</li>
-          <li>Сравнение с 3–5 конкурентами</li>
-          <li>Созвон 30 минут по результатам</li>
-        </ul>
-        <a class="btn btn-primary js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Заказать аудит</a>
+        <div class="term">2–3 дня</div>
+        <ul><li>Весь сайт и 3–5 конкурентов</li><li>Топ-5 проблем, которые стоят денег</li><li>План на 3 месяца по шагам</li><li>Инструкции под Tilda, WordPress, Битрикс</li><li>Созвон 30 минут</li></ul>
+        <a class="btn btn-white js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Заказать аудит</a>
       </div>
       <div class="plan">
         <h3>Исправим под ключ</h3>
         <p class="for">Если не хотите разбираться сами</p>
         <div class="price">32 000 ₽</div>
-        <div class="term">До 14 дней</div>
-        <ul>
-          <li>Исправляем всё, что нашёл аудит</li>
-          <li>Ускоряем сайт, чиним ошибки для поиска</li>
-          <li>Настраиваем Метрику и цели, чтобы считать заявки</li>
-          <li>Отчёт «было / стало» с цифрами</li>
-        </ul>
+        <div class="term">до 14 дней</div>
+        <ul><li>Чиним всё, что нашёл аудит</li><li>Ускоряем сайт</li><li>Настраиваем Метрику и цели</li><li>Отчёт «было / стало»</li></ul>
         <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить</a>
       </div>
     </div>
-    <p class="plans-note">Позиции в поиске и рост продаж не гарантирует никто, кто говорит честно. Мы гарантируем найденные и исправленные проблемы и показываем результат в цифрах.</p>
-  </div>
-</section>
-
-<section class="sec-soft">
-  <div class="wrap sample">
-    <div>
-      <div class="eyebrow">Как выглядит аудит</div>
-      <h2 class="h2">Отчёт, который понятен без SEO-специалиста</h2>
-      <p>5–7 страниц. На первой — главное: что стоит вам денег и что делать первым.</p>
-      <ul>
-        <li>Каждая проблема переведена на язык последствий</li>
-        <li>Сложность исправления, чтобы вы могли решить сами или отдать нам</li>
-        <li>Можно отдать отчёт своему разработчику как задание</li>
-      </ul>
-      <button type="button" class="btn btn-ghost js-demo">Посмотреть пример проверки</button>
-    </div>
-    <div class="paper" aria-label="Пример страницы отчёта">
-      <span class="paper-tag">пример</span>
-      <h4>5 проблем, которые стоят вам денег</h4>
-      <div class="p-sub">mysite.ru · стоматология</div>
-      <table class="tbl">
-        <thead><tr><th>Проблема</th><th>Чем грозит</th><th>Как исправить</th><th>Сложность</th></tr></thead>
-        <tbody>
-          <tr><td>Главная открывается 5 с на телефоне</td><td>Часть посетителей уходит, не дождавшись</td><td>Сжать фото на первом экране, отложить чат-виджет</td><td><span class="lvl e">просто</span></td></tr>
-          <tr><td>Страницы услуг закрыты от поиска</td><td>Яндекс не показывает их людям</td><td>Убрать запрет в настройках страницы</td><td><span class="lvl e">просто</span></td></tr>
-          <tr><td>Форма записи прячется на телефоне</td><td>Клиент хочет записаться, но не находит как</td><td>Кнопка «Записаться» внизу экрана</td><td><span class="lvl m">средне</span></td></tr>
-          <tr><td>Нет описаний в поиске</td><td>Под ссылкой случайный текст, кликают реже</td><td>Написать описание для 12 страниц</td><td><span class="lvl e">просто</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Как работаем</div>
-      <h2 class="h2">Четыре шага</h2>
+    <div class="extras">
+      <div class="extra"><h3>Видимость в нейросетях</h3><b>7 900 ₽</b><p>Кого Алиса и ChatGPT советуют вместо вас, и что сделать, чтобы советовали вас.</p><a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Узнать подробнее →</a></div>
+      <div class="extra"><h3>Продвижение каждый месяц</h3><b>от 30 000 ₽/мес</b><p>Передаём проверенной SEO-команде, наш аудит идёт ей готовым заданием.</p><a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить →</a></div>
     </div>
     <ol class="steps">
-      <li><b>Проверка</b><span>Вы проверяете сайт здесь бесплатно и видите главные проблемы.</span><em>1 минута</em></li>
-      <li><b>Заявка</b><span>Пишете нам в Telegram. Уточняем, что для вас важно, и даём доступ к Метрике, если она есть.</span><em>в тот же день</em></li>
-      <li><b>Аудит</b><span>Проверяем весь сайт, присылаем отчёт и созваниваемся на 30 минут.</span><em>2–3 дня</em></li>
-      <li><b>Исправление</b><span>Чините сами по инструкции или поручаете нам. В конце отчёт «было / стало».</span><em>до 14 дней</em></li>
+      <li><div><b>Проверка</b><span>здесь, за минуту</span></div></li>
+      <li><div><b>Заявка в Telegram</b><span>в тот же день</span></div></li>
+      <li><div><b>Аудит и созвон</b><span>2–3 дня</span></div></li>
+      <li><div><b>Исправление</b><span>сами или с нами, до 14 дней</span></div></li>
     </ol>
+    <p class="honest">Топ в поиске честно не гарантирует никто. Мы гарантируем найденные и исправленные проблемы и показываем результат в цифрах.</p>
   </div>
 </section>
 
-<section class="sec-soft">
+<section class="band" id="faq">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Дополнительно</div>
-      <h2 class="h2">Когда нужно больше</h2>
-    </div>
-    <div class="grid2">
-      <div class="card extra">
-        <h3>Видимость в нейросетях</h3>
-        <div class="price">7 900 ₽</div>
-        <p>Проверим, кого Алиса и ChatGPT советуют вместо вас по 10–15 вопросам ваших клиентов. Дадим тексты для сайта, правки карточки на Яндекс Картах и список площадок для отзывов. Хорошо работает вместе с аудитом.</p>
-        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Узнать подробнее</a>
-      </div>
-      <div class="card extra">
-        <h3>Продвижение каждый месяц</h3>
-        <div class="price">от 30 000 ₽ в месяц</div>
-        <p>Когда технические проблемы исправлены, для роста нужны статьи, новые страницы и работа с поиском. Передаём проект проверенной SEO-команде, а наш аудит становится для неё готовым заданием, платить за него второй раз не нужно.</p>
-        <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Обсудить продвижение</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="h2">Частые вопросы</h2></div>
+    <h2 class="h2" style="margin-bottom:12px">Вопросы</h2>
     <div class="faq">
-      <details><summary>Чем бесплатная проверка отличается от аудита?</summary><p>Бесплатная проверка смотрит одну главную страницу автоматически. Аудит проверяет весь сайт: все важные страницы, то, как вас видят Яндекс и Google, путь клиента до заявки и конкурентов. И главное, в аудите есть план, что делать и в каком порядке.</p></details>
-      <details><summary>Я не разбираюсь в сайтах. Я пойму отчёт?</summary><p>Да, для этого он и сделан. Мы пишем не «LCP 4,2 с», а «страница открывается 4 секунды, часть людей уходит, не дождавшись». Технические детали для вашего разработчика вынесены отдельно.</p></details>
-      <details><summary>Мой сайт на Tilda (WordPress, Битрикс). Подойдёт?</summary><p>Да. Инструкции в аудите пишем под вашу платформу, чтобы исправления можно было сделать без программиста или отдать ему как готовое задание.</p></details>
-      <details><summary>Вы гарантируете рост заявок или выход в топ?</summary><p>Нет, и честно скажем, что так не может обещать никто. Мы гарантируем, что найдём проблемы, объясним их и, если закажете исправление, исправим и покажем результат в цифрах «было / стало».</p></details>
-      <details><summary>Какие доступы нужны?</summary><p>Для аудита достаточно адреса сайта. Если дадите гостевой доступ к Яндекс Метрике и Вебмастеру, аудит будет точнее. Для исправления понадобится доступ к сайту, его можно закрыть сразу после работ.</p></details>
+      <details><summary>Чем проверка отличается от аудита?</summary><p>Проверка смотрит одну страницу автоматически. Аудит — весь сайт, поиск, путь клиента до заявки и конкурентов, плюс план, что делать по порядку.</p></details>
+      <details><summary>Я не разбираюсь в сайтах. Пойму?</summary><p>Да. Пишем не «LCP 4,2 с», а «страница открывается 4 секунды, часть людей уходит». Детали для разработчика вынесены отдельно.</p></details>
+      <details><summary>У меня Tilda / WordPress / Битрикс</summary><p>Подойдёт. Инструкции пишем под вашу платформу: можно сделать самому или отдать программисту как задание.</p></details>
+      <details><summary>Какие доступы нужны?</summary><p>Для аудита хватит адреса сайта, с гостевым доступом к Метрике и Вебмастеру будет точнее. Для исправления — доступ к сайту, его можно закрыть после работ.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>Начните с бесплатной проверки</h2>
-    <p>Минута, и вы будете знать, теряет ли ваш сайт клиентов.</p>
-    <div class="btns">
-      <a class="btn btn-primary" href="#top" data-focus-check>Проверить сайт</a>
-      <a class="btn btn-ghost js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать в Telegram</a>
+    <div class="cta">
+      <div><h2>Начните с бесплатной проверки</h2><p>Минута, и вы будете знать, теряет ли сайт клиентов.</p></div>
+      <div class="btns"><a class="btn btn-white" href="#top" data-focus-check>Проверить сайт</a><a class="btn btn-line js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Написать в Telegram</a></div>
     </div>
   </div>
 </section>
@@ -479,10 +372,7 @@ section{padding:72px 0}
 </main>
 
 <footer class="ftr">
-  <div class="wrap">
-    <span>© Рентген сайта</span>
-    <span>Проверка скорости работает на Google PageSpeed Insights · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a></span>
-  </div>
+  <div class="wrap"><span>© Рентген сайта</span><span>Проверка работает на Google PageSpeed Insights · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a></span></div>
 </footer>
 
 <script>
@@ -518,8 +408,8 @@ function calc(){
   $('#cNow').textContent = rub(money) + ' в месяц'
   const l = Math.round(leads)
   $('#cLeads').textContent = l + ' ' + plural(l, 'заявка', 'заявки', 'заявок') + ' в месяц'
-  $('#c10').textContent = '+' + rub(money * .1) + ' в месяц'
-  $('#c20').textContent = '+' + rub(money * .2) + ' · ' + rub(money * .2 * 12) + ' за год'
+  $('#c10').textContent = '+' + rub(money * .1) + ' в мес.'
+  $('#c20').textContent = '+' + rub(money * .2) + ' в мес.'
 }
 document.querySelectorAll('#calcForm input').forEach(i => i.addEventListener('input', calc))
 calc()
