@@ -126,6 +126,27 @@ button,input{font:inherit}
 .err b{color:var(--ink);font-size:17px}
 .err p{margin:6px 0 8px}
 
+/* evidence */
+.evs{margin:0 0 20px;display:grid;gap:12px}
+.evs.two-ev{grid-template-columns:auto 1fr;align-items:stretch}
+.ev{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fafbff}
+.ev-h{font-weight:700;color:var(--ink);font-size:15px}
+.ev-s{font-size:13px;color:var(--muted);margin-bottom:12px}
+.film{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.frame{flex:0 0 auto;width:78px;text-align:center;font-size:12px}
+.frame img{display:block;width:78px;height:139px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid var(--line);background:#fff}
+.frame.empty img{border-color:var(--bad)}
+.frame.ready img{border-color:var(--ok)}
+.frame b{display:block;color:var(--ink);margin-top:4px}
+.frame span{color:var(--muted)}
+.frame.empty span{color:var(--bad)}
+.frame.ready span{color:var(--ok)}
+.snip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:Arial,sans-serif;max-width:560px}
+.snip-u{font-size:12px;color:#2e7d32}
+.snip-t{font-size:17px;color:#1a0dab;margin:2px 0}
+.snip-d{font-size:13px;color:#4d5156;background:var(--bad-soft);border-radius:4px;box-shadow:0 0 0 2px var(--bad-soft)}
+.snip-note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--bad);font-weight:600}
+
 /* what + calc */
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -202,8 +223,13 @@ button,input{font:inherit}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.btn):not(.nav-ai){display:none}
   .top3{grid-template-columns:1fr}
+  .evs.two-ev{grid-template-columns:1fr}
 }
 @media (max-width:600px){
+  .film{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;overflow:visible}
+  .frame{width:auto;font-size:11px}
+  .frame img{width:100%;height:auto;aspect-ratio:9/16}
+  .ev{padding:12px}
   .nav-ai-long{display:none}.nav-ai-short{display:inline}
   .nav{gap:6px}.brand{font-size:15px;white-space:nowrap;gap:7px}.brand svg{width:24px;height:24px}.nav a.nav-ai{padding:5px 10px;font-size:13px}.nav .btn{padding:8px 11px;font-size:13px}
   .wrap{padding:0 16px}
@@ -551,10 +577,37 @@ function renderReport(data, t){
     '<div class="res-verdict">' + verdict + '</div>' +
     (sub ? '<p class="res-verdict-sub">' + sub + '</p>' : '') +
     '<div class="counts">' + counts + '</div>' +
+    evidence(filmHtml(lr.audits || {}, data.isSample), snipHtml(data.snippet)) +
     topHtml + list +
     '<div class="res-cta"><p>Это проверка одной страницы. Полный аудит за 8 900 ₽ проверит весь сайт и скажет, в каком порядке чинить.</p>' +
     '<a class="btn btn-primary" href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать аудит</a></div>' +
     '</div>'
+}
+
+// ===== Доказательства: кадры загрузки и вид в поиске =====
+const safeImg = u => typeof u === 'string' && (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u) || /^data:image\/svg\+xml,[^"'<>\s]+$/.test(u))
+function filmHtml(audits, isSample){
+  const st = audits['screenshot-thumbnails']
+  let items = st && st.details && Array.isArray(st.details.items) ? st.details.items.filter(x => safeImg(x.data) && typeof x.timing === 'number') : []
+  if (items.length < 2) return ''
+  if (items.length > 6) { const step = (items.length - 1) / 5; items = [0, 1, 2, 3, 4, 5].map(i => items[Math.round(i * step)]) }
+  const fcp = audits['first-contentful-paint'] && audits['first-contentful-paint'].numericValue
+  const lcp = audits['largest-contentful-paint'] && audits['largest-contentful-paint'].numericValue
+  const frames = items.map(x => {
+    const cls = fcp && x.timing < fcp ? 'empty' : lcp && x.timing >= lcp ? 'ready' : ''
+    const lbl = cls === 'empty' ? 'пусто' : cls === 'ready' ? 'готово' : 'грузится'
+    return '<div class="frame ' + cls + '"><img src="' + x.data + '" alt="Экран через ' + sec(x.timing) + '" loading="lazy"><b>' + sec(x.timing) + '</b><span>' + lbl + '</span></div>'
+  }).join('')
+  const src = isSample ? 'В проверке вашего сайта здесь будут настоящие кадры, снятые Google.' : 'Это настоящие кадры загрузки, снятые Google.'
+  const sub = (fcp ? 'Первые ' + sec(fcp) + ' человек видит пустой экран. ' : '') + src
+  return '<div class="ev"><div class="ev-h">Так страница открывается на телефоне</div><div class="ev-s">' + sub + '</div><div class="film">' + frames + '</div></div>'
+}
+const evidence = (a, b) => a || b ? '<div class="evs' + (a && b ? ' two-ev' : '') + '">' + a + b + '</div>' : ''
+function snipHtml(sn){
+  if (!sn) return ''
+  return '<div class="ev"><div class="ev-h">Так сайт выглядит в поиске</div><div class="ev-s">Под ссылкой нет нормального описания, и поисковик подставил текст из меню.</div>' +
+    '<div class="snip"><div class="snip-u">' + esc(sn.url) + '</div><div class="snip-t">' + esc(sn.title) + '</div><div class="snip-d">' + esc(sn.text) + '</div></div>' +
+    '<div class="snip-note">По такому описанию непонятно, что вы предлагаете, и кликают на конкурентов.</div></div>'
 }
 
 function lhCode(msg){
@@ -584,16 +637,28 @@ function renderError(err, t){
     '<p><button type="button" class="link-btn js-demo">Показать пример отчёта</button> или <a href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">написать нам, проверим вручную</a></p></div>'
 }
 
+// Нарисованные кадры загрузки для примера: телефон постепенно заполняется
+function mockFrame(stage){
+  const p = ['<rect width="90" height="160" fill="#fff"/>']
+  if (stage >= 1) p.push('<rect x="0" y="0" width="90" height="14" fill="#1f2937"/><rect x="8" y="24" width="60" height="7" rx="2" fill="#111827"/><rect x="8" y="35" width="44" height="7" rx="2" fill="#111827"/><rect x="8" y="48" width="70" height="4" rx="2" fill="#9ca3af"/><rect x="8" y="55" width="62" height="4" rx="2" fill="#9ca3af"/>')
+  if (stage === 2) p.push('<rect x="8" y="66" width="74" height="50" rx="4" fill="#e5e7eb"/>')
+  if (stage >= 3) p.push('<rect x="8" y="66" width="74" height="50" rx="4" fill="#93c5fd"/><circle cx="30" cy="84" r="8" fill="#fde68a"/><path d="M8 116 L34 94 L52 106 L66 96 L82 110 L82 116 Z" fill="#3b82f6"/><rect x="8" y="124" width="74" height="16" rx="4" fill="#2b4cff"/><rect x="30" y="130" width="30" height="4" rx="2" fill="#fff"/>')
+  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 160">' + p.join('') + '</svg>')
+}
+
 // ===== Пример отчёта =====
 // Тестовый сайт example.com: над отчётом всегда стоит пометка «пример».
 const SAMPLE = {
+  isSample: true,
+  snippet: { url: 'example.com', title: 'Стоматология — главная', text: 'Главная Услуги Цены Врачи Контакты Записаться +7 (000) 000-00-00 Корзина Войти Акции Отзывы Мы работаем...' },
   loadingExperience: { overall_category: 'AVERAGE', metrics: { LARGEST_CONTENTFUL_PAINT_MS: { percentile: 3200, category: 'AVERAGE' } } },
   lighthouseResult: {
     finalDisplayedUrl: 'https://example.com/',
     categories: {},
     audits: {
       'largest-contentful-paint': { score: 0.22, numericValue: 5100, scoreDisplayMode: 'numeric', displayValue: '5,1 с' },
-      'first-contentful-paint': { score: 0.45, scoreDisplayMode: 'numeric', displayValue: '2,9 с' },
+      'first-contentful-paint': { score: 0.45, numericValue: 2900, scoreDisplayMode: 'numeric', displayValue: '2,9 с' },
+      'screenshot-thumbnails': { details: { items: [[600, 0], [1500, 0], [2400, 0], [3200, 1], [4100, 2], [5100, 3]].map(([timing, st]) => ({ timing, data: mockFrame(st) })) } },
       'total-blocking-time': { score: 0.7, scoreDisplayMode: 'numeric', displayValue: '380 мс' },
       'cumulative-layout-shift': { score: 0.98, scoreDisplayMode: 'numeric', displayValue: '0,04' },
       'image-delivery-insight': { score: 0, scoreDisplayMode: 'metricSavings' },
