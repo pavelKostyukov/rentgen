@@ -1,0 +1,14 @@
+{
+  "name": "rentgen-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Серверная часть Рентгена: проверка сайта, отчёты, заявки, Telegram-бот. Yandex Cloud Functions, Node.js 22, без зависимостей.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "zip": "rm -f rentgen-api.zip && zip -X -r rentgen-api.zip index.js package.json lib"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

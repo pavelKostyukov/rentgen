@@ -125,7 +125,7 @@ button,input{font:inherit}
 .res-cta p{max-width:560px;color:var(--ink)}
 .p-fix{font-size:12px;color:var(--accent);font-weight:600;margin-top:2px}
 .p-fix span{white-space:nowrap}
-.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;align-items:start}
 .blk{border:1px solid var(--line);border-top:3px solid var(--ok);border-radius:12px;padding:12px 14px;background:#fff}
 .blk.warn{border-top-color:var(--warn)}.blk.bad{border-top-color:var(--bad)}.blk.na,.blk.more{border-top-color:var(--line)}
 .blk.more{background:var(--tint)}
@@ -500,9 +500,11 @@ const CONFIG = {
   // Необязательный ключ Google API для PageSpeed Insights. Без ключа проверка работает, но общий бесплатный лимит Google
   // иногда заканчивается. Ключ создаётся в Google Cloud Console; ограничь его адресом pavelkostyukov.github.io/*
   PSI_KEY: '',
-  TIMEOUT_MS: 90000,
+  TIMEOUT_MS: 100000,
   // Номер счётчика Яндекс Метрики. 0 — Метрика выключена.
-  METRIKA_ID: 0
+  METRIKA_ID: 0,
+  // Адрес нашей функции в Яндекс Облаке (api/). Пусто — проверка идёт напрямую в Google, без телефона, форм, SSL и 152-ФЗ.
+  API_URL: ''
 }
 
 // ===== Яндекс Метрика: что люди нажимают и где отваливаются =====
@@ -596,7 +598,14 @@ const FIXES = {
   metrika: { name: 'Установка Метрики и целей', range: '3 900–5 000 ₽', typ: 3900 },
   seo:     { name: 'SEO-правка', range: '500–5 000 ₽', typ: 1000 },
   https:   { name: 'Подключение HTTPS', range: '1 000–5 000 ₽', typ: 2000 },
-  law:     { name: 'Приведение сайта к 152-ФЗ', range: 'около 3 900 ₽', typ: 3900 }
+  law:     { name: 'Приведение сайта к 152-ФЗ', range: 'около 3 900 ₽', typ: 3900 },
+  lead:    { name: 'Кнопка звонка и форма заявки', range: '500–5 000 ₽', typ: 1500 }
+}
+
+// Проверки, которые делает наш сервер (браузер не может скачать чужую страницу). Без сервера их не показываем.
+const ext = key => d => {
+  const v = d.extra && d.extra[key]
+  return v && v.st ? { st: v.st, value: v.value || '', note: v.note || 'Не удалось проверить' } : { st: 'na' }
 }
 
 // Адреса, к которым обращается страница (проверка Google «network-requests»)
@@ -615,6 +624,10 @@ const FOREIGN = [
 
 const BLOCKS = [
   { id: 'leads', title: 'Заявки', sub: 'Сможет ли человек с телефона связаться с вами', checks: [
+    { title: 'Телефон в одно касание', prio: 2, fix: 'lead', run: ext('phone'), optional: true,
+      bad: 'С телефона нельзя позвонить одним нажатием: номера нет или он не нажимается.' },
+    { title: 'Форма или мессенджер', prio: 3, fix: 'lead', run: ext('leadWay'), optional: true, value: true,
+      bad: 'Нет ни формы, ни кнопки мессенджера. Тому, кто не хочет звонить, некуда написать.' },
     { title: 'Яндекс Метрика', prio: 4, fix: 'metrika', run: d => {
         const urls = requestUrls(d)
         if (!urls) return { st: 'na', note: 'Не удалось проверить' }
@@ -627,7 +640,9 @@ const BLOCKS = [
     { title: 'Прыгающие кнопки', prio: 5, fix: 'mobile', ids: ['cumulative-layout-shift'],
       bad: 'Элементы сдвигаются при загрузке, и клиент промахивается мимо кнопки.' },
     { title: 'Ошибки на странице', prio: 7, fix: 'jsfix', ids: ['errors-in-console'], cap: 'warn',
-      bad: 'В коде страницы есть ошибки. Из-за них иногда перестают работать формы и кнопки.' }
+      bad: 'В коде страницы есть ошибки. Из-за них иногда перестают работать формы и кнопки.' },
+    { title: 'Превью ссылки в мессенджерах', prio: 12, fix: 'seo', run: ext('preview'), optional: true,
+      bad: 'Когда ссылку пересылают в WhatsApp или Telegram, у неё нет нормальной картинки и заголовка.' }
   ] },
   { id: 'speed', title: 'Скорость', sub: 'Дождётся ли человек, пока сайт откроется', checks: [
     { title: 'Скорость главного экрана', prio: 2, fix: 'speed', ids: ['largest-contentful-paint'], value: true,
@@ -653,13 +668,17 @@ const BLOCKS = [
     { title: 'Дубли страниц', prio: 10, fix: 'seo', ids: ['canonical'],
       bad: 'Поисковик может посчитать страницы дублями и показывать не ту.' },
     { title: 'Подписи картинок и ссылок', prio: 11, fix: 'seo', ids: ['image-alt', 'link-text'], worst: true,
-      bad: 'Поиску сложнее понять, о чём страница и куда ведут ссылки.' }
+      bad: 'Поиску сложнее понять, о чём страница и куда ведут ссылки.' },
+    { title: 'Карта сайта', prio: 9, fix: 'seo', run: ext('sitemap'), optional: true,
+      bad: 'Нет карты сайта (sitemap.xml). Яндекс дольше находит новые страницы.' }
   ] },
   { id: 'safe', title: 'Безопасность', sub: 'Не пугает ли браузер ваших клиентов', checks: [
     { title: 'Защищённое соединение', prio: 2, fix: 'https', ids: ['is-on-https'],
       bad: 'Браузер может писать «не защищено». Это отпугивает почти всех.' },
     { title: 'Переход с http на https', prio: 6, fix: 'https', ids: ['redirects-http'], optional: true,
-      bad: 'Старый адрес http:// не перекидывает на защищённую версию.' }
+      bad: 'Старый адрес http:// не перекидывает на защищённую версию.' },
+    { title: 'Срок сертификата', prio: 3, fix: 'https', run: ext('ssl'), optional: true, value: true,
+      bad: 'Сертификат скоро закончится или не работает. Тогда браузер покажет «сайт небезопасен».' }
   ] },
   { id: 'law', title: 'Закон о данных', sub: 'Нет ли риска штрафа по 152-ФЗ', checks: [
     { title: 'Иностранные счётчики', prio: 8, fix: 'law', run: d => {
@@ -667,10 +686,13 @@ const BLOCKS = [
         if (!urls) return { st: 'na', note: 'Не удалось проверить' }
         const found = FOREIGN.filter(([re]) => urls.some(u => re.test(u))).map(x => x[1])
         return found.length ? { st: 'warn', value: found.join(', ') } : { st: 'ok' }
-      }, bad: 'Данные посетителей уходят за границу. Роскомнадзор требует для этого отдельное уведомление, иначе возможен штраф.' }
+      }, bad: 'Данные посетителей уходят за границу. Роскомнадзор требует для этого отдельное уведомление, иначе возможен штраф.' },
+    { title: 'Политика обработки данных', prio: 6, fix: 'law', run: ext('policy'), optional: true,
+      bad: 'Нет ссылки на политику обработки персональных данных. Она обязательна, если сайт собирает телефоны или стоит Метрика.' },
+    { title: 'Галочка согласия в форме', prio: 5, fix: 'law', run: ext('consent'), optional: true,
+      bad: 'Форма собирает телефоны без согласия на обработку данных. С 2025 года штрафы за это выросли.' }
   ] }
 ]
-const CHECK_COUNT = BLOCKS.reduce((n, b) => n + b.checks.filter(c => !c.optional).length, 0)
 const SKIP_MODES = ['notApplicable', 'manual', 'error']
 const level = s => s >= 0.9 ? 'ok' : s >= 0.5 ? 'warn' : 'bad'
 
@@ -891,6 +913,22 @@ function showDemo(){
 }
 document.addEventListener('click', e => { if (e.target.closest('.js-demo')) showDemo() })
 
+// Проверка через наш сервер. Если сервер недоступен, возвращаем null и проверяем напрямую через Google.
+async function viaServer(t, signal){
+  let resp, body
+  try {
+    resp = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: t.url }), signal })
+    body = await resp.json()
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw { kind: 'timeout' }
+    goal('api_down')
+    return null
+  }
+  if (!resp.ok && !(body && body.error)) { goal('api_down'); return null }
+  if (body.error) throw body.error
+  return Object.assign({}, body.psi, { extra: body.extra || {} })
+}
+
 async function runCheck(e){
   if (e) e.preventDefault()
   if (running) return
@@ -911,12 +949,14 @@ async function runCheck(e){
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS)
   try {
-    let resp
-    try { resp = await fetch(psiUrl(t.url), { signal: ctrl.signal }) }
-    catch (fe) { throw { kind: fe && fe.name === 'AbortError' ? 'timeout' : 'network' } }
-    let data = null
-    try { data = await resp.json() } catch (je) { data = null }
-    if (!resp.ok) throw { kind: 'api', status: resp.status, message: data && data.error && data.error.message || '' }
+    let data = CONFIG.API_URL ? await viaServer(t, ctrl.signal) : null
+    if (!data) {
+      let resp
+      try { resp = await fetch(psiUrl(t.url), { signal: ctrl.signal }) }
+      catch (fe) { throw { kind: fe && fe.name === 'AbortError' ? 'timeout' : 'network' } }
+      try { data = await resp.json() } catch (je) { data = null }
+      if (!resp.ok) throw { kind: 'api', status: resp.status, message: data && data.error && data.error.message || '' }
+    }
     const lr = data && data.lighthouseResult
     const rt = lr && lr.runtimeError
     if (rt && rt.code && rt.code !== 'NO_ERROR') throw { kind: 'api', status: 200, message: rt.code + ' ' + (rt.message || '') }
