@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Рентген сайта — узнайте, сколько заявок теряет ваш сайт</title>
-<meta name="description" content="Бесплатная проверка сайта за минуту: 14 причин, по которым клиенты уходят к конкурентам. Полный аудит с планом исправлений за 8 900 ₽ и исправление под ключ.">
+<meta name="description" content="Бесплатная проверка сайта за минуту: 6 блоков: заявки, скорость, поиск, безопасность, закон о данных и цена исправления у фрилансеров. Полный аудит с планом исправлений за 8 900 ₽ и исправление под ключ.">
 <link rel="canonical" href="https://pavelkostyukov.github.io/rentgen/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -123,6 +123,30 @@ button,input{font:inherit}
 .p-v{font-size:13px;color:var(--muted);white-space:nowrap;padding-top:1px}
 .res-cta{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .res-cta p{max-width:560px;color:var(--ink)}
+.p-fix{font-size:12px;color:var(--accent);font-weight:600;margin-top:2px}
+.p-fix span{white-space:nowrap}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;align-items:start}
+.blk{border:1px solid var(--line);border-top:3px solid var(--ok);border-radius:12px;padding:12px 14px;background:#fff}
+.blk.warn{border-top-color:var(--warn)}.blk.bad{border-top-color:var(--bad)}.blk.na,.blk.more{border-top-color:var(--line)}
+.blk.more{background:var(--tint)}
+.blk-h{display:flex;align-items:center;gap:8px}
+.blk-h .dot{margin-top:0;flex-shrink:0}
+.blk-h b{color:var(--ink);font-size:15px}
+.blk-h small{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.blk-s{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.blk .points{grid-template-columns:1fr}
+.blk .points li:last-child{border-bottom:none}
+.total{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;border-radius:14px;background:var(--screen);color:#c9d2ea;padding:18px 20px}
+.total-n{font:800 20px/1.25 var(--h);color:#fff}
+.total-sum{font-size:16px;margin:4px 0 10px}
+.total-sum b{color:#ff8a8c;font-size:22px;white-space:nowrap}
+.total-list{list-style:none;display:grid;gap:4px;font-size:13px}
+.total-list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #222c45;padding:4px 0}
+.total-list span{white-space:nowrap;color:#9fb0ff}
+.total-note{font-size:12px;color:#8b96b5;margin-top:8px}
+.total-cta{background:#1a2440;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-self:start}
+.total-cta p{color:#fff;font-size:14px}
+.total-cta b{font:800 26px var(--h);color:#fff}
 .err b{color:var(--ink);font-size:17px}
 .err p{margin:6px 0 8px}
 
@@ -253,6 +277,8 @@ button,input{font:inherit}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.btn):not(.nav-ai){display:none}
   .top3{grid-template-columns:1fr}
+  .blocks{grid-template-columns:1fr 1fr}
+  .total{grid-template-columns:1fr}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
   .gi{flex:0 0 220px;scroll-snap-align:start}
   .evs.two-ev{grid-template-columns:1fr}
@@ -284,6 +310,7 @@ button,input{font:inherit}
   .demo-banner{padding:10px 18px}
   .cta{padding:22px}
   .points li{grid-template-columns:16px 1fr}
+  .blocks{grid-template-columns:1fr}
   .p-v{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
@@ -347,15 +374,13 @@ button,input{font:inherit}
 <section class="band" id="what">
   <div class="wrap two">
     <div>
-      <h2 class="h2">14 пунктов проверки</h2>
-      <p class="sub">По каждому — зелёный, жёлтый или красный и одна фраза о том, чем это грозит бизнесу.</p>
+      <h2 class="h2">6 блоков проверки</h2>
+      <p class="sub">Проверяем то, за что владельцы сайтов чаще всего платят фрилансерам. По каждой проблеме пишем, чем она грозит и сколько стоит исправить.</p>
       <div class="groups">
-        <div class="group"><h3>Скорость и удобство</h3>
-          <ul class="chips"><li>Скорость главного экрана</li><li>Белый экран при загрузке</li><li>Подвисания кнопок</li><li>Прыгающие элементы</li><li>Тяжёлые картинки</li><li>Удобство на телефоне</li><li>Опыт реальных посетителей</li></ul>
-        </div>
-        <div class="group"><h3>Видимость в поиске</h3>
-          <ul class="chips"><li>Открыт ли сайт для поиска</li><li>Ошибки в robots.txt</li><li>Заголовок в выдаче</li><li>Описание в выдаче</li><li>Дубли страниц</li><li>Подписи картинок и ссылок</li><li>Защищённое соединение</li></ul>
-        </div>
+        <div class="group"><h3>Заявки</h3><ul class="chips"><li>Яндекс Метрика</li><li>Удобство на телефоне</li><li>Прыгающие кнопки</li><li>Ошибки на странице</li></ul></div>
+        <div class="group"><h3>Скорость</h3><ul class="chips"><li>Главный экран</li><li>Белый экран</li><li>Тяжёлые картинки</li><li>Реальные посетители</li></ul></div>
+        <div class="group"><h3>Яндекс видит сайт</h3><ul class="chips"><li>Закрыт ли от поиска</li><li>robots.txt и дубли</li><li>Заголовок и описание</li></ul></div>
+        <div class="group"><h3>Безопасность, закон, Карты</h3><ul class="chips"><li>Защищённое соединение</li><li>Иностранные счётчики</li><li>Карты в полном аудите</li></ul></div>
       </div>
     </div>
     <div class="calc" id="calc">
@@ -402,7 +427,7 @@ button,input{font:inherit}
         <p class="for">Понять, есть ли проблема</p>
         <div class="price">0 ₽</div>
         <div class="term">60 секунд, на этой странице</div>
-        <ul><li>14 пунктов со светофором</li><li>Три главные проблемы сверху</li><li>Без терминов</li></ul>
+        <ul><li>6 блоков со светофором</li><li>Цена исправления у фрилансеров</li><li>Без терминов</li></ul>
         <a class="btn btn-ghost" href="#top" data-focus-check>Проверить сайт</a>
       </div>
       <div class="plan main">
@@ -464,7 +489,7 @@ button,input{font:inherit}
 </main>
 
 <footer class="ftr">
-  <div class="wrap"><span>© Рентген сайта</span><span>Проверка работает на Google PageSpeed Insights · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a></span></div>
+  <div class="wrap"><span>© Рентген сайта</span><span>Проверка работает на Google PageSpeed Insights · Сайт использует cookies и Яндекс Метрику · <a href="privacy.html">Политика данных</a> · <a class="js-order" href="https://t.me/pavelKostyukov" target="_blank" rel="noopener">Связаться</a></span></div>
 </footer>
 
 <script>
@@ -475,7 +500,26 @@ const CONFIG = {
   // Необязательный ключ Google API для PageSpeed Insights. Без ключа проверка работает, но общий бесплатный лимит Google
   // иногда заканчивается. Ключ создаётся в Google Cloud Console; ограничь его адресом pavelkostyukov.github.io/*
   PSI_KEY: '',
-  TIMEOUT_MS: 90000
+  TIMEOUT_MS: 100000,
+  // Номер счётчика Яндекс Метрики. 0 — Метрика выключена.
+  METRIKA_ID: 0,
+  // Адрес нашей функции в Яндекс Облаке (api/). Пусто — проверка идёт напрямую в Google, без телефона, форм, SSL и 152-ФЗ.
+  API_URL: ''
+}
+
+// ===== Яндекс Метрика: что люди нажимают и где отваливаются =====
+// Цели (создать в Метрике как «JavaScript-событие» с этими идентификаторами):
+// check_start — ввёл адрес и нажал «Проверить»; check_done — дождался отчёта; check_error — проверка не удалась;
+// demo_open — открыл пример отчёта; report_order — «Заказать аудит» в отчёте; order_click — любая другая кнопка «Заказать/Написать»;
+// prices_seen — долистал до цен; calc_used — трогал калькулятор.
+if (CONFIG.METRIKA_ID) {
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym')
+  ym(CONFIG.METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true })
+}
+function goal(name, params){
+  try { if (CONFIG.METRIKA_ID && window.ym) ym(CONFIG.METRIKA_ID, 'reachGoal', name, params || {}) } catch (e) {}
 }
 
 const $ = s => document.querySelector(s)
@@ -488,6 +532,17 @@ const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽'
 const sec = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' с'
 
 document.querySelectorAll('a.js-order').forEach(a => { a.href = CONFIG.ORDER_URL })
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goal]')
+  if (g) return goal(g.dataset.goal)
+  const o = e.target.closest('a.js-order')
+  if (o) { const sec = o.closest('[id]'); goal('order_click', { place: sec ? sec.id : 'page', text: o.textContent.trim().slice(0, 40) }) }
+})
+if ('IntersectionObserver' in window) {
+  const pricesObs = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { goal('prices_seen'); pricesObs.disconnect() } }, { threshold: 0.3 })
+  const pr = document.getElementById('prices')
+  if (pr) pricesObs.observe(pr)
+}
 document.querySelectorAll('[data-focus-check]').forEach(a => a.addEventListener('click', () => setTimeout(() => $('#siteInput').focus({ preventScroll: true }), 400)))
 
 // ===== Калькулятор =====
@@ -503,7 +558,8 @@ function calc(){
   $('#c10').textContent = '+' + rub(money * .1) + ' в мес.'
   $('#c20').textContent = '+' + rub(money * .2) + ' в мес.'
 }
-document.querySelectorAll('#calcForm input').forEach(i => i.addEventListener('input', calc))
+let calcTouched = false
+document.querySelectorAll('#calcForm input').forEach(i => i.addEventListener('input', () => { calc(); if (!calcTouched) { calcTouched = true; goal('calc_used') } }))
 calc()
 
 // ===== Экспресс-проверка через Google PageSpeed Insights =====
@@ -532,42 +588,116 @@ function psiUrl(target){
   return u.toString()
 }
 
-// 14 пунктов: какие проверки Lighthouse за ними стоят и что сказать владельцу, если там проблема.
-// В ids перечислены варианты названий проверки в разных версиях Lighthouse; берём первую, у которой есть оценка.
-const POINTS = [
-  { title: 'Скорость главного экрана', prio: 2, ids: ['largest-contentful-paint'], value: true,
-    bad: 'Главный экран открывается долго. Часть посетителей уходит, не дождавшись.' },
-  { title: 'Первое появление на экране', prio: 6, ids: ['first-contentful-paint'], value: true,
-    bad: 'Несколько секунд человек смотрит на белый экран и думает, что сайт не работает.' },
-  { title: 'Подвисания при загрузке', prio: 8, ids: ['total-blocking-time'], value: true,
-    bad: 'Кнопки и меню какое-то время не реагируют на нажатия.' },
-  { title: 'Прыгающие кнопки', prio: 5, ids: ['cumulative-layout-shift'],
-    bad: 'Элементы сдвигаются при загрузке, и клиент промахивается мимо кнопки.' },
-  { title: 'Вес картинок', prio: 7, ids: ['image-delivery-insight', 'uses-optimized-images', 'modern-image-formats', 'uses-responsive-images'],
-    bad: 'Тяжёлые картинки тормозят сайт, особенно на мобильном интернете.' },
-  { title: 'Удобство на телефоне', prio: 4, ids: ['viewport', 'viewport-insight'],
-    bad: 'На телефоне страницу приходится увеличивать пальцами, оставить заявку неудобно.' },
-  { title: 'Защищённое соединение', prio: 3, ids: ['is-on-https'],
-    bad: 'Браузер может предупреждать, что сайт небезопасен. Это отпугивает клиентов.' },
-  { title: 'Открыт ли сайт для поиска', prio: 1, ids: ['is-crawlable'],
-    bad: 'Страница закрыта от поиска: Яндекс и Google не покажут её людям.' },
-  { title: 'Правила для поисковиков', prio: 1, ids: ['robots-txt'],
-    bad: 'В robots.txt ошибки. Часть сайта может выпасть из поиска.' },
-  { title: 'Заголовок в поиске', prio: 6, ids: ['document-title'],
-    bad: 'У страницы нет заголовка, в поиске она выглядит невнятно.' },
-  { title: 'Описание в поиске', prio: 9, ids: ['meta-description'],
-    bad: 'Под ссылкой в поиске случайный текст, по нему реже кликают.' },
-  { title: 'Дубли страниц', prio: 10, ids: ['canonical'],
-    bad: 'Поисковик может посчитать страницы дублями и показывать не ту.' },
-  { title: 'Подписи картинок и ссылок', prio: 11, ids: ['image-alt', 'link-text'], worst: true,
-    bad: 'Поиску сложнее понять, о чём страница и куда ведут ссылки.' },
-  { title: 'Опыт реальных посетителей', prio: 3, field: true,
-    bad: 'Реальные посетители за последние 28 дней видели медленный сайт.' }
+// ===== Что проверяем: 6 блоков по тому, за что люди платят фрилансерам =====
+// fix: ключ в FIXES. Сколько такое исправление стоит на Кворке и FL.ru (карточки, декабрь 2026).
+// typ: типичная цена, из неё складывается итог «у фрилансеров это около N ₽». Один ключ считаем один раз.
+const FIXES = {
+  speed:   { name: 'Ускорение сайта', range: '2 000–3 500 ₽', typ: 2500 },
+  mobile:  { name: 'Доработка вёрстки под телефон', range: '500–5 000 ₽', typ: 1500 },
+  jsfix:   { name: 'Исправление ошибок на странице', range: '500–5 000 ₽', typ: 1500 },
+  metrika: { name: 'Установка Метрики и целей', range: '3 900–5 000 ₽', typ: 3900 },
+  seo:     { name: 'SEO-правка', range: '500–5 000 ₽', typ: 1000 },
+  https:   { name: 'Подключение HTTPS', range: '1 000–5 000 ₽', typ: 2000 },
+  law:     { name: 'Приведение сайта к 152-ФЗ', range: 'около 3 900 ₽', typ: 3900 },
+  lead:    { name: 'Кнопка звонка и форма заявки', range: '500–5 000 ₽', typ: 1500 }
+}
+
+// Проверки, которые делает наш сервер (браузер не может скачать чужую страницу). Без сервера их не показываем.
+const ext = key => d => {
+  const v = d.extra && d.extra[key]
+  return v && v.st ? { st: v.st, value: v.value || '', note: v.note || 'Не удалось проверить' } : { st: 'na' }
+}
+
+// Адреса, к которым обращается страница (проверка Google «network-requests»)
+function requestUrls(data){
+  const a = data.lighthouseResult && data.lighthouseResult.audits && data.lighthouseResult.audits['network-requests']
+  const items = a && a.details && Array.isArray(a.details.items) ? a.details.items : null
+  return items ? items.map(x => String(x.url || '')) : null
+}
+const FOREIGN = [
+  [/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/i, 'Google Analytics'],
+  [/connect\.facebook\.net|facebook\.com\/tr/i, 'Facebook Pixel'],
+  [/doubleclick\.net|googleadservices\.com/i, 'реклама Google'],
+  [/clarity\.ms/i, 'Microsoft Clarity'],
+  [/hotjar\.com/i, 'Hotjar']
+]
+
+const BLOCKS = [
+  { id: 'leads', title: 'Заявки', sub: 'Сможет ли человек с телефона связаться с вами', checks: [
+    { title: 'Телефон в одно касание', prio: 2, fix: 'lead', run: ext('phone'), optional: true,
+      bad: 'С телефона нельзя позвонить одним нажатием: номера нет или он не нажимается.' },
+    { title: 'Форма или мессенджер', prio: 3, fix: 'lead', run: ext('leadWay'), optional: true, value: true,
+      bad: 'Нет ни формы, ни кнопки мессенджера. Тому, кто не хочет звонить, некуда написать.' },
+    { title: 'Яндекс Метрика', prio: 4, fix: 'metrika', run: d => {
+        const urls = requestUrls(d)
+        if (!urls) return { st: 'na', note: 'Не удалось проверить' }
+        return urls.some(u => /mc\.yandex\.(ru|com|by|kz)\//i.test(u)) ? { st: 'ok' } : { st: 'bad' }
+      }, bad: 'Метрики нет. Вы не знаете, сколько людей заходит, откуда они и почему не оставляют заявку.' },
+    { title: 'Удобство на телефоне', prio: 3, fix: 'mobile', ids: ['viewport', 'viewport-insight'],
+      bad: 'На телефоне страницу приходится увеличивать пальцами, оставить заявку неудобно.' },
+    { title: 'Мелкий текст', prio: 9, fix: 'mobile', ids: ['font-size'], optional: true,
+      bad: 'Текст на телефоне слишком мелкий, его трудно читать.' },
+    { title: 'Прыгающие кнопки', prio: 5, fix: 'mobile', ids: ['cumulative-layout-shift'],
+      bad: 'Элементы сдвигаются при загрузке, и клиент промахивается мимо кнопки.' },
+    { title: 'Ошибки на странице', prio: 7, fix: 'jsfix', ids: ['errors-in-console'], cap: 'warn',
+      bad: 'В коде страницы есть ошибки. Из-за них иногда перестают работать формы и кнопки.' },
+    { title: 'Превью ссылки в мессенджерах', prio: 12, fix: 'seo', run: ext('preview'), optional: true,
+      bad: 'Когда ссылку пересылают в WhatsApp или Telegram, у неё нет нормальной картинки и заголовка.' }
+  ] },
+  { id: 'speed', title: 'Скорость', sub: 'Дождётся ли человек, пока сайт откроется', checks: [
+    { title: 'Скорость главного экрана', prio: 2, fix: 'speed', ids: ['largest-contentful-paint'], value: true,
+      bad: 'Главный экран открывается долго. Часть посетителей уходит, не дождавшись.' },
+    { title: 'Белый экран при загрузке', prio: 6, fix: 'speed', ids: ['first-contentful-paint'], value: true,
+      bad: 'Несколько секунд человек смотрит на белый экран и думает, что сайт не работает.' },
+    { title: 'Подвисания кнопок', prio: 8, fix: 'speed', ids: ['total-blocking-time'], value: true,
+      bad: 'Кнопки и меню какое-то время не реагируют на нажатия.' },
+    { title: 'Вес картинок', prio: 7, fix: 'speed', ids: ['image-delivery-insight', 'uses-optimized-images', 'modern-image-formats', 'uses-responsive-images'],
+      bad: 'Тяжёлые картинки тормозят сайт, особенно на мобильном интернете.' },
+    { title: 'Опыт реальных посетителей', prio: 3, fix: 'speed', field: true,
+      bad: 'Реальные посетители за последние 28 дней видели медленный сайт.' }
+  ] },
+  { id: 'search', title: 'Яндекс видит сайт', sub: 'Покажут ли вас в поиске', checks: [
+    { title: 'Открыт ли сайт для поиска', prio: 1, fix: 'seo', ids: ['is-crawlable'],
+      bad: 'Страница закрыта от поиска: Яндекс и Google не покажут её людям.' },
+    { title: 'Правила для поисковиков', prio: 1, fix: 'seo', ids: ['robots-txt'],
+      bad: 'В robots.txt ошибки. Часть сайта может выпасть из поиска.' },
+    { title: 'Заголовок в поиске', prio: 6, fix: 'seo', ids: ['document-title'],
+      bad: 'У страницы нет заголовка, в поиске она выглядит невнятно.' },
+    { title: 'Описание в поиске', prio: 9, fix: 'seo', ids: ['meta-description'],
+      bad: 'Под ссылкой в поиске случайный текст, по нему реже кликают.' },
+    { title: 'Дубли страниц', prio: 10, fix: 'seo', ids: ['canonical'],
+      bad: 'Поисковик может посчитать страницы дублями и показывать не ту.' },
+    { title: 'Подписи картинок и ссылок', prio: 11, fix: 'seo', ids: ['image-alt', 'link-text'], worst: true,
+      bad: 'Поиску сложнее понять, о чём страница и куда ведут ссылки.' },
+    { title: 'Карта сайта', prio: 9, fix: 'seo', run: ext('sitemap'), optional: true,
+      bad: 'Нет карты сайта (sitemap.xml). Яндекс дольше находит новые страницы.' }
+  ] },
+  { id: 'safe', title: 'Безопасность', sub: 'Не пугает ли браузер ваших клиентов', checks: [
+    { title: 'Защищённое соединение', prio: 2, fix: 'https', ids: ['is-on-https'],
+      bad: 'Браузер может писать «не защищено». Это отпугивает почти всех.' },
+    { title: 'Переход с http на https', prio: 6, fix: 'https', ids: ['redirects-http'], optional: true,
+      bad: 'Старый адрес http:// не перекидывает на защищённую версию.' },
+    { title: 'Срок сертификата', prio: 3, fix: 'https', run: ext('ssl'), optional: true, value: true,
+      bad: 'Сертификат скоро закончится или не работает. Тогда браузер покажет «сайт небезопасен».' }
+  ] },
+  { id: 'law', title: 'Закон о данных', sub: 'Нет ли риска штрафа по 152-ФЗ', checks: [
+    { title: 'Иностранные счётчики', prio: 8, fix: 'law', run: d => {
+        const urls = requestUrls(d)
+        if (!urls) return { st: 'na', note: 'Не удалось проверить' }
+        const found = FOREIGN.filter(([re]) => urls.some(u => re.test(u))).map(x => x[1])
+        return found.length ? { st: 'warn', value: found.join(', ') } : { st: 'ok' }
+      }, bad: 'Данные посетителей уходят за границу. Роскомнадзор требует для этого отдельное уведомление, иначе возможен штраф.' },
+    { title: 'Политика обработки данных', prio: 6, fix: 'law', run: ext('policy'), optional: true,
+      bad: 'Нет ссылки на политику обработки персональных данных. Она обязательна, если сайт собирает телефоны или стоит Метрика.' },
+    { title: 'Галочка согласия в форме', prio: 5, fix: 'law', run: ext('consent'), optional: true,
+      bad: 'Форма собирает телефоны без согласия на обработку данных. С 2025 года штрафы за это выросли.' }
+  ] }
 ]
 const SKIP_MODES = ['notApplicable', 'manual', 'error']
 const level = s => s >= 0.9 ? 'ok' : s >= 0.5 ? 'warn' : 'bad'
 
 function evalPoint(p, data){
+  if (p.run) return p.run(data)
   const audits = (data.lighthouseResult && data.lighthouseResult.audits) || {}
   if (p.field) {
     const le = data.loadingExperience
@@ -580,13 +710,37 @@ function evalPoint(p, data){
   const found = p.ids.map(id => audits[id]).filter(a => a && typeof a.score === 'number' && !SKIP_MODES.includes(a.scoreDisplayMode))
   if (!found.length) return { st: 'na', note: 'Не удалось проверить на этой странице' }
   const a = p.worst ? found.reduce((m, x) => x.score < m.score ? x : m) : found[0]
-  return { st: level(a.score), value: p.value ? (a.displayValue || '') : '' }
+  let st = level(a.score)
+  if (p.cap === 'warn' && st === 'bad') st = 'warn'
+  return { st, value: p.value ? (a.displayValue || '') : '' }
 }
+
+// Все проверки по блокам; необязательные без данных не показываем
+function evaluate(data){
+  return BLOCKS.map(b => {
+    const rows = b.checks.map(p => Object.assign({ p, block: b }, evalPoint(p, data))).filter(r => !(r.p.optional && r.st === 'na'))
+    return { b, rows }
+  })
+}
+// Смета: каждое исправление один раз (три проблемы со скоростью = одно «ускорение»), SEO-правки по пункту
+function estimate(problems){
+  const seen = new Map()
+  problems.forEach(r => {
+    const key = r.p.fix === 'seo' ? 'seo:' + r.p.title : r.p.fix
+    if (!seen.has(key)) seen.set(key, r.p.fix === 'seo' ? Object.assign({}, FIXES.seo, { name: 'SEO: ' + r.p.title.toLowerCase() }) : FIXES[r.p.fix])
+  })
+  const items = [...seen.values()]
+  return { items, total: items.reduce((s, f) => s + f.typ, 0) }
+}
+const ST_LABEL = { ok: 'в порядке', warn: 'стоит поправить', bad: 'проблема', na: 'нет данных' }
 
 function renderReport(data, t){
   const lr = data.lighthouseResult
-  const res = POINTS.map(p => Object.assign({ p }, evalPoint(p, data)))
-  const bad = res.filter(r => r.st === 'bad'), warn = res.filter(r => r.st === 'warn'), ok = res.filter(r => r.st === 'ok')
+  const groups = evaluate(data)
+  const all = groups.flatMap(g => g.rows)
+  const bad = all.filter(r => r.st === 'bad'), warn = all.filter(r => r.st === 'warn'), ok = all.filter(r => r.st === 'ok')
+  const problems = bad.concat(warn)
+  const est = estimate(problems)
 
   const lcp = lr.audits && lr.audits['largest-contentful-paint']
   const ms = lcp && typeof lcp.numericValue === 'number' ? lcp.numericValue : null
@@ -611,24 +765,42 @@ function renderReport(data, t){
   const topHtml = top.length
     ? '<h3 class="res-h">Что исправить первым</h3><ol class="top3">' + top.map(r =>
         '<li class="' + r.st + '"><b>' + esc(r.p.title) + (r.value ? ' · ' + esc(r.value) : '') + '</b><span>' + esc(r.p.bad) + '</span></li>').join('') + '</ol>'
-    : '<p class="res-verdict-sub"><b>На главной странице серьёзных проблем нет.</b> Остальные страницы, индексацию в Яндексе и путь клиента до заявки эта проверка не смотрит.</p>'
+    : ''
 
-  const list = '<h3 class="res-h">Все 14 пунктов</h3><ul class="points">' + res.map(r =>
-    '<li><span class="dot ' + r.st + '" aria-label="' + ({ ok: 'в порядке', warn: 'стоит поправить', bad: 'проблема', na: 'нет данных' })[r.st] + '"></span><div><div class="p-t">' + esc(r.p.title) + '</div>' +
-    (r.st === 'bad' || r.st === 'warn' ? '<div class="p-d">' + esc(r.p.bad) + '</div>' : r.st === 'na' ? '<div class="p-d">' + esc(r.note) + '</div>' : '') +
-    '</div><span class="p-v">' + esc(r.value || '') + '</span></li>').join('') + '</ul>'
+  const blocksHtml = '<h3 class="res-h">Шесть блоков проверки</h3><div class="blocks">' + groups.map(g => {
+    const worst = g.rows.some(r => r.st === 'bad') ? 'bad' : g.rows.some(r => r.st === 'warn') ? 'warn' : g.rows.some(r => r.st === 'ok') ? 'ok' : 'na'
+    const okN = g.rows.filter(r => r.st === 'ok').length
+    return '<section class="blk ' + worst + '"><div class="blk-h"><span class="dot ' + worst + '"></span><b>' + esc(g.b.title) + '</b><small>' + okN + ' из ' + g.rows.length + ' в порядке</small></div>' +
+      '<p class="blk-s">' + esc(g.b.sub) + '</p><ul class="points">' + g.rows.map(r =>
+        '<li><span class="dot ' + r.st + '" aria-label="' + ST_LABEL[r.st] + '"></span><div><div class="p-t">' + esc(r.p.title) + '</div>' +
+        (r.st === 'bad' || r.st === 'warn' ? '<div class="p-d">' + esc(r.p.bad) + '</div><div class="p-fix">У фрилансеров: <span>' + esc(FIXES[r.p.fix].range) + '</span></div>' : r.st === 'na' ? '<div class="p-d">' + esc(r.note) + '</div>' : '') +
+        '</div><span class="p-v">' + esc(r.value || '') + '</span></li>').join('') + '</ul></section>'
+  }).join('') +
+    '<section class="blk more"><div class="blk-h"><span class="dot"></span><b>Карты</b><small>в полном аудите</small></div>' +
+    '<p class="blk-s">Есть ли вы на Яндекс Картах и в 2ГИС, сколько отзывов и как вы выглядите рядом с соседями. Для этого нужны название и город, поэтому смотрим в полном аудите.</p></section></div>'
+
+  const totalHtml = problems.length
+    ? '<div class="total"><div class="total-main"><div class="total-n">Нашли ' + problems.length + ' ' + plural(problems.length, 'проблему', 'проблемы', 'проблем') + ' на главной странице</div>' +
+      '<div class="total-sum">У фрилансеров их исправление стоит около <b>' + rub(est.total) + '</b></div>' +
+      '<ul class="total-list">' + est.items.map(f => '<li>' + esc(f.name) + '<span>' + esc(f.range) + '</span></li>').join('') + '</ul>' +
+      '<p class="total-note">Цены по карточкам исполнителей на Кворке и FL.ru, декабрь 2026. Это одна страница: на остальных обычно находится ещё.</p></div>' +
+      '<div class="total-cta"><p>Полный аудит проверит весь сайт, Карты и конкурентов и скажет, что чинить первым.</p><b>8 900 ₽</b>' +
+      '<a class="btn btn-primary" data-goal="report_order" href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать аудит</a></div></div>'
+    : '<div class="total"><div class="total-main"><div class="total-n">На главной странице проблем не нашли</div><p class="total-note">Остальные страницы, Карты и путь клиента до заявки эта проверка не смотрит.</p></div>' +
+      '<div class="total-cta"><p>Полный аудит проверит весь сайт, Карты и конкурентов.</p><b>8 900 ₽</b><a class="btn btn-primary" data-goal="report_order" href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать аудит</a></div></div>'
 
   const finalUrl = lr.finalDisplayedUrl || lr.finalUrl || t.url
-  return '<div class="res-in">' +
-    '<div class="res-site">' + esc(finalUrl) + ' · мобильная версия</div>' +
-    '<div class="res-verdict">' + verdict + '</div>' +
-    (sub ? '<p class="res-verdict-sub">' + sub + '</p>' : '') +
-    '<div class="counts">' + counts + '</div>' +
-    evidence(filmHtml(lr.audits || {}, data.isSample), snipHtml(data.snippet)) +
-    topHtml + list +
-    '<div class="res-cta"><p>Это проверка одной страницы. Полный аудит за 8 900 ₽ проверит весь сайт и скажет, в каком порядке чинить.</p>' +
-    '<a class="btn btn-primary" href="' + esc(CONFIG.ORDER_URL) + '" target="_blank" rel="noopener">Заказать аудит</a></div>' +
-    '</div>'
+  return {
+    html: '<div class="res-in">' +
+      '<div class="res-site">' + esc(finalUrl) + ' · мобильная версия</div>' +
+      '<div class="res-verdict">' + verdict + '</div>' +
+      (sub ? '<p class="res-verdict-sub">' + sub + '</p>' : '') +
+      '<div class="counts">' + counts + '</div>' +
+      evidence(filmHtml(lr.audits || {}, data.isSample), snipHtml(data.snippet)) +
+      topHtml + blocksHtml + totalHtml +
+      '</div>',
+    problems: problems.length, total: est.total
+  }
 }
 
 // ===== Доказательства: кадры загрузки и вид в поиске =====
@@ -717,7 +889,10 @@ const SAMPLE = {
       'meta-description': { score: 0, scoreDisplayMode: 'binary' },
       'canonical': { score: 1, scoreDisplayMode: 'binary' },
       'image-alt': { score: 0, scoreDisplayMode: 'binary' },
-      'link-text': { score: 1, scoreDisplayMode: 'binary' }
+      'link-text': { score: 1, scoreDisplayMode: 'binary' },
+      'errors-in-console': { score: 0, scoreDisplayMode: 'binary' },
+      'font-size': { score: 1, scoreDisplayMode: 'binary' },
+      'network-requests': { details: { items: [{ url: 'https://example.com/' }, { url: 'https://www.googletagmanager.com/gtag/js?id=G-XXXX' }, { url: 'https://example.com/img/hero.jpg' }] } }
     }
   }
 }
@@ -732,10 +907,27 @@ function showResult(html){
 function showDemo(){
   if (running) return
   const out = showResult('<div class="demo-banner"><b>Пример</b> для тестового сайта example.com. Так выглядит результат, цифры не относятся к вашему сайту.</div>' +
-    renderReport(SAMPLE, { display: 'example.com', url: 'https://example.com/' }))
+    renderReport(SAMPLE, { display: 'example.com', url: 'https://example.com/' }).html)
+  goal('demo_open')
   out.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 document.addEventListener('click', e => { if (e.target.closest('.js-demo')) showDemo() })
+
+// Проверка через наш сервер. Если сервер недоступен, возвращаем null и проверяем напрямую через Google.
+async function viaServer(t, signal){
+  let resp, body
+  try {
+    resp = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: t.url }), signal })
+    body = await resp.json()
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw { kind: 'timeout' }
+    goal('api_down')
+    return null
+  }
+  if (!resp.ok && !(body && body.error)) { goal('api_down'); return null }
+  if (body.error) throw body.error
+  return Object.assign({}, body.psi, { extra: body.extra || {} })
+}
 
 async function runCheck(e){
   if (e) e.preventDefault()
@@ -748,6 +940,7 @@ async function runCheck(e){
     return
   }
   running = true
+  goal('check_start')
   btn.disabled = true
   btn.textContent = 'Проверяем…'
   const started = Date.now()
@@ -756,19 +949,25 @@ async function runCheck(e){
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS)
   try {
-    let resp
-    try { resp = await fetch(psiUrl(t.url), { signal: ctrl.signal }) }
-    catch (fe) { throw { kind: fe && fe.name === 'AbortError' ? 'timeout' : 'network' } }
-    let data = null
-    try { data = await resp.json() } catch (je) { data = null }
-    if (!resp.ok) throw { kind: 'api', status: resp.status, message: data && data.error && data.error.message || '' }
+    let data = CONFIG.API_URL ? await viaServer(t, ctrl.signal) : null
+    if (!data) {
+      let resp
+      try { resp = await fetch(psiUrl(t.url), { signal: ctrl.signal }) }
+      catch (fe) { throw { kind: fe && fe.name === 'AbortError' ? 'timeout' : 'network' } }
+      try { data = await resp.json() } catch (je) { data = null }
+      if (!resp.ok) throw { kind: 'api', status: resp.status, message: data && data.error && data.error.message || '' }
+    }
     const lr = data && data.lighthouseResult
     const rt = lr && lr.runtimeError
     if (rt && rt.code && rt.code !== 'NO_ERROR') throw { kind: 'api', status: 200, message: rt.code + ' ' + (rt.message || '') }
     if (!lr || !lr.audits) throw { kind: 'api', status: 200, message: '' }
-    showResult(renderReport(data, t))
+    const rep = renderReport(data, t)
+    showResult(rep.html)
+    goal('check_done', { problems: rep.problems, total: rep.total })
   } catch (err) {
-    showResult(renderError(err && err.kind ? err : { kind: 'api', message: String(err) }, t))
+    const e2 = err && err.kind ? err : { kind: 'api', message: String(err) }
+    goal('check_error', { kind: e2.kind, status: e2.status || 0 })
+    showResult(renderError(e2, t))
   } finally {
     clearTimeout(timer)
     clearInterval(tick)
